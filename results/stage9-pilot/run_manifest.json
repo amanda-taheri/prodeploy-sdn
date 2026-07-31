@@ -1,0 +1,31 @@
+{
+  "stage": 9,
+  "live_testbed": true,
+  "started_at_utc": "2026-07-31T20:59:38.722951+00:00",
+  "finished_at_utc": "2026-07-31T21:05:06.332979+00:00",
+  "platform": "Linux-7.0.0-22-generic-aarch64-with-glibc2.43",
+  "python_version": "3.14.4",
+  "topology": "four-switch dual-path Mininet topology",
+  "controller": "ONOS 2.7.0",
+  "link_capacity_mbps": 20.0,
+  "sample_interval_seconds": 5.0,
+  "safe_utilization": 0.8,
+  "repetitions": 1,
+  "seeds": [
+    4101
+  ],
+  "scenarios": [
+    "mixed"
+  ],
+  "policies": [
+    "static",
+    "reactive",
+    "predictive_path",
+    "predictive_path_delay",
+    "predictive_full"
+  ],
+  "cases_completed": 5,
+  "onos_resources_at_end": "onos 99.66% 757.3MiB / 3.302GiB",
+  "pretrained_on_synthetic_dataset": "/home/amanda/prodeploy-live/data/paper/synthetic_train.csv",
+  "online_test_then_learn": true
+}

@@ -46,12 +46,15 @@ prodeploy serve
 
 The Mininet topology and ONOS setup are documented in `mininet/README.md`. The HTTP deployment gate is intended to be called from Jenkins, GitHub Actions, GitLab CI, or another pipeline runner.
 
+The completed live evidence package is in `results/stage9-live-final-v3/`: 100 paired ONOS/Mininet cases, raw telemetry and flow evidence, statistical summaries, and paper-ready PNG/SVG figures.
+
 ## Documentation
 
 - `docs/ARCHITECTURE.md` describes the seven implementation stages and runtime control loop.
 - `docs/DATASET.md` defines every feature, target, and leakage-prevention rule.
 - `docs/EXPERIMENTS.md` gives the reproducible evaluation protocol.
 - `docs/STAGE8.md` explains the frozen synthetic paper run and every generated artifact.
+- `docs/STAGE9_LIVE.md` defines the paired live ONOS/Mininet experiment and its evidence package.
 - `docs/LITERATURE_TO_IMPLEMENTATION.md` maps the EndNote literature to implemented design choices.
 
 ## Evaluation rule

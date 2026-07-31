@@ -75,6 +75,10 @@ class OnosClient:
         response = self._request("GET", "/statistics/delta/ports")
         return response.body if isinstance(response.body, dict) else {}
 
+    def port_statistics(self) -> dict[str, Any]:
+        response = self._request("GET", "/statistics/ports")
+        return response.body if isinstance(response.body, dict) else {}
+
     def flows(self, device_id: str | None = None) -> list[dict[str, Any]]:
         path = f"/flows/{device_id}" if device_id else "/flows"
         response = self._request("GET", path)

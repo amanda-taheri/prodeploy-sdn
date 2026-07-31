@@ -52,6 +52,13 @@ class FlowManagerTests(unittest.TestCase):
         self.assertEqual(client.events[:first_delete], ["install", "install"])
         self.assertEqual(manager.current_path, "lower")
 
+    def test_verification_interval_must_be_positive(self) -> None:
+        with self.assertRaises(ValueError):
+            OnosFlowManager(
+                FakeFlowClient(),
+                (make_path("upper", 2),),
+                verify_interval_seconds=0.0,
+            )
 
 if __name__ == "__main__":
     unittest.main()

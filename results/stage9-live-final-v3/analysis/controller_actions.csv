@@ -1,0 +1,6 @@
+policy,policy_label,cases,upper_path_cases,lower_path_cases,delayed_cases,parallelism_reduction_cases
+static,Static,20,20,0,0,0
+reactive,Reactive,20,19,1,0,0
+predictive_path,Predictive path,20,16,4,0,0
+predictive_path_delay,Predictive path + delay,20,18,2,0,0
+predictive_full,Predictive full,20,13,7,0,0

@@ -19,6 +19,7 @@ class OnosFlowManager:
         app_id: str = "org.prodeploy.sdn",
         priority_base: int = 45000,
         verify_attempts: int = 3,
+        verify_interval_seconds: float = 0.25,
     ) -> None:
         self.client = client
         self.paths = {path.path_id: path for path in paths}
@@ -26,7 +27,10 @@ class OnosFlowManager:
         self.priority_base = priority_base
         if verify_attempts < 1:
             raise ValueError("verify_attempts must be at least one")
+        if verify_interval_seconds <= 0:
+            raise ValueError("verify_interval_seconds must be positive")
         self.verify_attempts = verify_attempts
+        self.verify_interval_seconds = verify_interval_seconds
         self.current_path: str | None = None
         self.current_flow_ids: list[tuple[str, str]] = []
         self.generation = 0
@@ -60,7 +64,9 @@ class OnosFlowManager:
         new_flow_ids = self._wait_until_present(path, priority, expected)
         if len(new_flow_ids) < expected:
             self._delete_flow_ids(new_flow_ids)
-            raise FlowInstallationError(f"ONOS did not confirm all rules for path {path_id}")
+            raise FlowInstallationError(
+                f"ONOS confirmed {len(new_flow_ids)}/{expected} rules for path {path_id}"
+            )
 
         self.current_path = path_id
         self.current_flow_ids = new_flow_ids
@@ -80,7 +86,7 @@ class OnosFlowManager:
             if len(matched) >= expected:
                 return matched
             if attempt + 1 < self.verify_attempts:
-                time.sleep(0.1)
+                time.sleep(self.verify_interval_seconds)
         return matched
 
     def _generation_flow_ids(

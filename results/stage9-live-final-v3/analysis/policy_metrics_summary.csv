@@ -1,0 +1,101 @@
+scenario,scenario_label,policy,policy_label,metric,n,mean,std,median,ci95_low,ci95_high
+mixed,Mixed workload,static,Static,request_to_completion_seconds,10,11.6707565,5.85610401888632,10.168063,8.40270444,15.232199152499994
+mixed,Mixed workload,static,Static,throughput_bps,10,18889350.810703214,172820.50490844637,18962673.041470744,18779027.78948316,18975733.64358709
+mixed,Mixed workload,static,Static,retransmissions,10,28.1,10.31126676127731,24.0,22.4,34.3
+mixed,Mixed workload,static,Static,mean_rtt_ms,10,192.30093333333332,20.103459699671003,194.95125000000002,180.25753375,204.01024374999997
+mixed,Mixed workload,static,Static,overload_rate,10,0.33666666666666667,0.24917146657088654,0.41666666666666663,0.18333333333333332,0.47666666666666657
+mixed,Mixed workload,static,Static,overload_time_seconds,10,6.5,5.797509043642029,5.0,3.0,10.0
+mixed,Mixed workload,static,Static,p95_peak_utilization,10,0.6806551168,0.4438615978594067,0.941673032,0.40633264999999996,0.9189808574799996
+mixed,Mixed workload,static,Static,path_switches,10,0.0,0.0,0.0,0.0,0.0
+mixed,Mixed workload,static,Static,selected_delay_seconds,10,0.0,0.0,0.0,0.0,0.0
+mixed,Mixed workload,static,Static,selected_parallelism,10,2.5,0.5270462766947299,2.5,2.2,2.8
+mixed,Mixed workload,reactive,Reactive,request_to_completion_seconds,10,11.861553,5.745626917995595,10.6003945,8.593290672499998,15.2832137425
+mixed,Mixed workload,reactive,Reactive,throughput_bps,10,18706938.468015708,383057.8170446002,18774399.739204682,18461086.346166383,18915727.44851979
+mixed,Mixed workload,reactive,Reactive,retransmissions,10,103.0,99.39259976924282,61.5,48.3,163.6
+mixed,Mixed workload,reactive,Reactive,mean_rtt_ms,10,187.22368333333333,16.999392443110327,189.86849999999998,177.35866708333333,197.07793583333333
+mixed,Mixed workload,reactive,Reactive,overload_rate,10,0.44666666666666666,0.21656692861076743,0.45,0.315,0.5716666666666667
+mixed,Mixed workload,reactive,Reactive,overload_time_seconds,10,7.5,4.85912657903775,5.0,4.5,10.5
+mixed,Mixed workload,reactive,Reactive,p95_peak_utilization,10,0.8769530604,0.1557424392645739,0.923056052,0.7752088692499999,0.95622654497
+mixed,Mixed workload,reactive,Reactive,path_switches,10,1.2,0.42163702135578396,1.0,1.0,1.5
+mixed,Mixed workload,reactive,Reactive,selected_delay_seconds,10,0.0,0.0,0.0,0.0,0.0
+mixed,Mixed workload,reactive,Reactive,selected_parallelism,10,2.5,0.5270462766947299,2.5,2.2,2.8
+mixed,Mixed workload,predictive_path,Predictive path,request_to_completion_seconds,10,11.6013961,5.7300125751298205,10.209239,8.387653652500001,15.0123016575
+mixed,Mixed workload,predictive_path,Predictive path,throughput_bps,10,18894297.84516744,100730.18981042282,18907151.722122543,18832791.08842511,18953261.407367624
+mixed,Mixed workload,predictive_path,Predictive path,retransmissions,10,29.2,15.2154891840884,21.5,21.1,38.9
+mixed,Mixed workload,predictive_path,Predictive path,mean_rtt_ms,10,193.29630000000003,16.023120446736254,194.837,183.51468083333333,202.39837708333332
+mixed,Mixed workload,predictive_path,Predictive path,overload_rate,10,0.31999999999999995,0.2889743463345945,0.41666666666666663,0.14999999999999997,0.4866666666666667
+mixed,Mixed workload,predictive_path,Predictive path,overload_time_seconds,10,6.5,6.258327785172862,7.5,3.0,10.0
+mixed,Mixed workload,predictive_path,Predictive path,p95_peak_utilization,10,0.7878187152,0.29430109255479475,0.944539684,0.60424280647,0.9415631829199999
+mixed,Mixed workload,predictive_path,Predictive path,path_switches,10,0.0,0.0,0.0,0.0,0.0
+mixed,Mixed workload,predictive_path,Predictive path,selected_delay_seconds,10,0.0,0.0,0.0,0.0,0.0
+mixed,Mixed workload,predictive_path,Predictive path,selected_parallelism,10,2.5,0.5270462766947299,2.5,2.2,2.8
+mixed,Mixed workload,predictive_path_delay,Predictive path + delay,request_to_completion_seconds,10,11.729344899999997,5.657046968283923,10.2206885,8.504071034999999,15.11147879
+mixed,Mixed workload,predictive_path_delay,Predictive path + delay,throughput_bps,10,18887482.177133434,111371.67503889074,18913567.43633288,18821595.355161864,18951176.483387236
+mixed,Mixed workload,predictive_path_delay,Predictive path + delay,retransmissions,10,29.0,11.85092588975412,29.0,22.3,36.2
+mixed,Mixed workload,predictive_path_delay,Predictive path + delay,mean_rtt_ms,10,195.72003333333333,17.664341236681487,201.68183333333334,185.12649041666666,205.74575875000002
+mixed,Mixed workload,predictive_path_delay,Predictive path + delay,overload_rate,10,0.35666666666666663,0.2789088084962361,0.41666666666666663,0.18333333333333332,0.5233333333333332
+mixed,Mixed workload,predictive_path_delay,Predictive path + delay,overload_time_seconds,10,7.0,6.749485577105529,5.0,3.5,11.0
+mixed,Mixed workload,predictive_path_delay,Predictive path + delay,p95_peak_utilization,10,0.8114715108,0.26649947669179297,0.9662344119999999,0.6447361048,0.9618056672799998
+mixed,Mixed workload,predictive_path_delay,Predictive path + delay,path_switches,10,0.0,0.0,0.0,0.0,0.0
+mixed,Mixed workload,predictive_path_delay,Predictive path + delay,selected_delay_seconds,10,0.0,0.0,0.0,0.0,0.0
+mixed,Mixed workload,predictive_path_delay,Predictive path + delay,selected_parallelism,10,2.5,0.5270462766947299,2.5,2.2,2.8
+mixed,Mixed workload,predictive_full,Predictive full,request_to_completion_seconds,10,11.610481000000002,5.720781838387089,10.24029,8.4058414725,15.00776175
+mixed,Mixed workload,predictive_full,Predictive full,throughput_bps,10,18864923.647488277,164449.65927574082,18927236.664613914,18755422.91651599,18946906.440748114
+mixed,Mixed workload,predictive_full,Predictive full,retransmissions,10,28.1,9.515484456634061,28.0,22.7,33.8
+mixed,Mixed workload,predictive_full,Predictive full,mean_rtt_ms,10,197.4019333333333,10.489473975618852,197.43333333333334,191.1063,203.28743208333333
+mixed,Mixed workload,predictive_full,Predictive full,overload_rate,10,0.31166666666666665,0.29502563186406383,0.3333333333333333,0.1433333333333333,0.4866666666666667
+mixed,Mixed workload,predictive_full,Predictive full,overload_time_seconds,10,6.5,6.687467549246293,5.0,3.0,10.5
+mixed,Mixed workload,predictive_full,Predictive full,p95_peak_utilization,10,0.7060997952,0.37881639699517955,0.948251652,0.47887977878000004,0.91245753704
+mixed,Mixed workload,predictive_full,Predictive full,path_switches,10,0.0,0.0,0.0,0.0,0.0
+mixed,Mixed workload,predictive_full,Predictive full,selected_delay_seconds,10,0.0,0.0,0.0,0.0,0.0
+mixed,Mixed workload,predictive_full,Predictive full,selected_parallelism,10,2.5,0.5270462766947299,2.5,2.2,2.8
+ramp_stress,Ramp-stress workload,static,Static,request_to_completion_seconds,10,11.696774199999998,5.632213879621006,10.190303499999999,8.5826835775,15.005761855
+ramp_stress,Ramp-stress workload,static,Static,throughput_bps,10,18915291.204066105,76472.42197262551,18920281.71372646,18870255.764106598,18960295.14099063
+ramp_stress,Ramp-stress workload,static,Static,retransmissions,10,28.1,9.848293704438799,26.5,22.3,33.9
+ramp_stress,Ramp-stress workload,static,Static,mean_rtt_ms,10,192.67076666666665,13.665587794407772,195.55166666666668,184.2691925,200.58495208333332
+ramp_stress,Ramp-stress workload,static,Static,overload_rate,10,0.3366666666666666,0.24917146657088654,0.41666666666666663,0.18333333333333332,0.47333333333333333
+ramp_stress,Ramp-stress workload,static,Static,overload_time_seconds,10,6.5,5.797509043642029,5.0,3.0,10.0
+ramp_stress,Ramp-stress workload,static,Static,p95_peak_utilization,10,0.7286077544,0.3795822364883668,0.9255826239999999,0.48987582679999997,0.93283539303
+ramp_stress,Ramp-stress workload,static,Static,path_switches,10,0.0,0.0,0.0,0.0,0.0
+ramp_stress,Ramp-stress workload,static,Static,selected_delay_seconds,10,0.0,0.0,0.0,0.0,0.0
+ramp_stress,Ramp-stress workload,static,Static,selected_parallelism,10,2.5,0.5270462766947299,2.5,2.2,2.8
+ramp_stress,Ramp-stress workload,reactive,Reactive,request_to_completion_seconds,10,11.602597399999999,5.728072906280382,10.1464465,8.385715685000001,15.02500456
+ramp_stress,Ramp-stress workload,reactive,Reactive,throughput_bps,10,18786115.42358685,288729.77898498194,18769723.409621287,18601172.09765802,18937853.029580742
+ramp_stress,Ramp-stress workload,reactive,Reactive,retransmissions,10,101.0,99.0488095166553,73.0,43.0,161.40249999999997
+ramp_stress,Ramp-stress workload,reactive,Reactive,mean_rtt_ms,10,190.13591666666665,13.456353876274155,190.26641666666666,182.28877666666665,198.06250208333333
+ramp_stress,Ramp-stress workload,reactive,Reactive,overload_rate,10,0.38,0.24867550376512662,0.4,0.22833333333333333,0.5233333333333332
+ramp_stress,Ramp-stress workload,reactive,Reactive,overload_time_seconds,10,6.5,4.743416490252569,5.0,4.0,9.5
+ramp_stress,Ramp-stress workload,reactive,Reactive,p95_peak_utilization,10,0.8461764916,0.21911051669548964,0.9263599239999999,0.7023429781399999,0.9538317412399998
+ramp_stress,Ramp-stress workload,reactive,Reactive,path_switches,10,1.2,0.42163702135578396,1.0,1.0,1.5
+ramp_stress,Ramp-stress workload,reactive,Reactive,selected_delay_seconds,10,0.0,0.0,0.0,0.0,0.0
+ramp_stress,Ramp-stress workload,reactive,Reactive,selected_parallelism,10,2.5,0.5270462766947299,2.5,2.2,2.8
+ramp_stress,Ramp-stress workload,predictive_path,Predictive path,request_to_completion_seconds,10,11.6203053,5.727023571409459,10.207395,8.414124042500001,15.026373405
+ramp_stress,Ramp-stress workload,predictive_path,Predictive path,throughput_bps,10,18918255.570920847,75192.08496909765,18932870.161773395,18872795.444574803,18959649.762007717
+ramp_stress,Ramp-stress workload,predictive_path,Predictive path,retransmissions,10,27.5,10.330644811541157,30.5,21.2,33.4
+ramp_stress,Ramp-stress workload,predictive_path,Predictive path,mean_rtt_ms,10,199.9998,9.497004124693447,202.11666666666667,194.15250958333334,205.54441874999995
+ramp_stress,Ramp-stress workload,predictive_path,Predictive path,overload_rate,10,0.30666666666666664,0.29472732742462854,0.3333333333333333,0.13333333333333333,0.48
+ramp_stress,Ramp-stress workload,predictive_path,Predictive path,overload_time_seconds,10,6.5,7.090682462060882,5.0,2.5,11.0
+ramp_stress,Ramp-stress workload,predictive_path,Predictive path,p95_peak_utilization,10,0.7689736408,0.3206272509193987,0.9755350999999999,0.56296741064,0.937388367
+ramp_stress,Ramp-stress workload,predictive_path,Predictive path,path_switches,10,0.0,0.0,0.0,0.0,0.0
+ramp_stress,Ramp-stress workload,predictive_path,Predictive path,selected_delay_seconds,10,0.0,0.0,0.0,0.0,0.0
+ramp_stress,Ramp-stress workload,predictive_path,Predictive path,selected_parallelism,10,2.5,0.5270462766947299,2.5,2.2,2.8
+ramp_stress,Ramp-stress workload,predictive_path_delay,Predictive path + delay,request_to_completion_seconds,10,11.613079,5.713676879570866,10.2035755,8.410667297500002,14.921458902500001
+ramp_stress,Ramp-stress workload,predictive_path_delay,Predictive path + delay,throughput_bps,10,18912516.317829672,76677.02653706959,18908945.628704235,18868313.412635006,18957655.02156199
+ramp_stress,Ramp-stress workload,predictive_path_delay,Predictive path + delay,retransmissions,10,28.7,9.764447984624859,25.0,23.3,34.9
+ramp_stress,Ramp-stress workload,predictive_path_delay,Predictive path + delay,mean_rtt_ms,10,197.18238333333335,14.359341828483025,197.06225,188.1128404166667,205.38378333333333
+ramp_stress,Ramp-stress workload,predictive_path_delay,Predictive path + delay,overload_rate,10,0.2866666666666666,0.2625609864487454,0.3333333333333333,0.13333333333333333,0.43999999999999995
+ramp_stress,Ramp-stress workload,predictive_path_delay,Predictive path + delay,overload_time_seconds,10,6.0,6.146362971528592,5.0,2.5,10.0
+ramp_stress,Ramp-stress workload,predictive_path_delay,Predictive path + delay,p95_peak_utilization,10,0.7014264579999999,0.3865623557257851,0.955707548,0.46397902166,0.92216114302
+ramp_stress,Ramp-stress workload,predictive_path_delay,Predictive path + delay,path_switches,10,0.0,0.0,0.0,0.0,0.0
+ramp_stress,Ramp-stress workload,predictive_path_delay,Predictive path + delay,selected_delay_seconds,10,0.0,0.0,0.0,0.0,0.0
+ramp_stress,Ramp-stress workload,predictive_path_delay,Predictive path + delay,selected_parallelism,10,2.5,0.5270462766947299,2.5,2.2,2.8
+ramp_stress,Ramp-stress workload,predictive_full,Predictive full,request_to_completion_seconds,10,11.6181393,5.740818816765061,10.235088999999999,8.39378486,14.934131415000001
+ramp_stress,Ramp-stress workload,predictive_full,Predictive full,throughput_bps,10,18913292.244570833,86884.6778404098,18947012.069103315,18860495.659679063,18962949.282805137
+ramp_stress,Ramp-stress workload,predictive_full,Predictive full,retransmissions,10,29.7,12.51709941551068,23.5,22.8,37.4
+ramp_stress,Ramp-stress workload,predictive_full,Predictive full,mean_rtt_ms,10,195.82773333333336,20.174468294766612,199.20166666666665,183.57845916666665,207.24410000000003
+ramp_stress,Ramp-stress workload,predictive_full,Predictive full,overload_rate,10,0.41166666666666674,0.24945001231103456,0.5,0.25999999999999995,0.5516666666666666
+ramp_stress,Ramp-stress workload,predictive_full,Predictive full,overload_time_seconds,10,7.5,5.892556509887896,5.0,4.0,11.0
+ramp_stress,Ramp-stress workload,predictive_full,Predictive full,p95_peak_utilization,10,0.8030799764000001,0.3089661433210774,0.9307836199999999,0.5957465852600001,0.96327868184
+ramp_stress,Ramp-stress workload,predictive_full,Predictive full,path_switches,10,0.0,0.0,0.0,0.0,0.0
+ramp_stress,Ramp-stress workload,predictive_full,Predictive full,selected_delay_seconds,10,0.0,0.0,0.0,0.0,0.0
+ramp_stress,Ramp-stress workload,predictive_full,Predictive full,selected_parallelism,10,2.5,0.5270462766947299,2.5,2.2,2.8
