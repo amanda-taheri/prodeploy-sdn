@@ -7,7 +7,6 @@ The repository contains two separate areas:
 - `legacy/` keeps a clean reference copy of the original ELM and traffic-aware SDN prototypes.
 - `src/prodeploy_sdn/` contains the integrated implementation used by the new experiments.
 
-The source ZIP is never modified. Generated datasets, trained models, and runtime logs are ignored by Git so experiments do not pollute the implementation.
 
 ## Main workflow
 
