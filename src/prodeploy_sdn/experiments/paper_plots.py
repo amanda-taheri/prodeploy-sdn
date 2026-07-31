@@ -274,6 +274,9 @@ def _plot_control_actions(rows: Sequence[dict], destination: Path) -> None:
                 np.arange(len(POLICIES)),
                 [SHORT_LABELS[policy] for policy in POLICIES],
             )
+            axis.tick_params(axis="x", rotation=20)
+            for label in axis.get_xticklabels():
+                label.set_horizontalalignment("right")
             if max(values, default=0.0) == 0.0:
                 axis.set_ylim(0.0, 1.0)
     _save(fig, destination, "figure-5-control-actions")
@@ -343,6 +346,9 @@ def _plot_outcome_distributions(rows: Sequence[dict], destination: Path) -> None
                 patch.set_edgecolor("#333333")
             axis.set_title(SCENARIO_LABELS[scenario])
             axis.set_ylabel(ylabel)
+            axis.tick_params(axis="x", rotation=20)
+            for label in axis.get_xticklabels():
+                label.set_horizontalalignment("right")
     _save(fig, destination, "figure-7-outcome-distributions")
 
 
