@@ -1,0 +1,11 @@
+{
+  "deployment_id": "release-2026-07-31-001",
+  "artifact_bytes": 262144000,
+  "replicas": 4,
+  "parallelism": 4,
+  "source_host": "h1",
+  "target_hosts": ["node-1", "node-2", "node-3", "node-4"],
+  "rollout": "rolling",
+  "deadline_seconds": 300
+}
+

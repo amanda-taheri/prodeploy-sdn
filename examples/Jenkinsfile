@@ -1,0 +1,52 @@
+pipeline {
+    agent any
+
+    environment {
+        GATE_URL = 'http://127.0.0.1:8090'
+        DEPLOYMENT_ID = "build-${BUILD_NUMBER}"
+    }
+
+    stages {
+        stage('Build deployment request') {
+            steps {
+                sh '''
+                    python3 -c "import json; p=json.load(open('examples/deployment-request.json')); p['deployment_id']='${DEPLOYMENT_ID}'; json.dump(p, open('deployment-request.json','w'))"
+                '''
+            }
+        }
+
+        stage('Request deployment plan') {
+            steps {
+                sh '''
+                    python3 examples/pipeline_client.py plan \
+                        --gate-url "${GATE_URL}" \
+                        --request deployment-request.json \
+                        --output deployment-plan.json
+                '''
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                sh '''
+                    DELAY=$(python3 -c "import json; print(json.load(open('deployment-plan.json'))['start_delay_seconds'])")
+                    PARALLEL=$(python3 -c "import json; print(json.load(open('deployment-plan.json'))['rollout_parallelism'])")
+                    sleep "${DELAY}"
+                    iperf3 -c 10.0.0.2 -p 5201 -n 250M -P "${PARALLEL}"
+                '''
+            }
+        }
+    }
+
+    post {
+        always {
+            sh '''
+                python3 examples/pipeline_client.py complete \
+                    --gate-url "${GATE_URL}" \
+                    --deployment-id "${DEPLOYMENT_ID}" || true
+            '''
+            archiveArtifacts artifacts: 'deployment-plan.json', allowEmptyArchive: true
+        }
+    }
+}
+

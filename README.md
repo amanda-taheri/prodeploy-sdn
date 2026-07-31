@@ -1,0 +1,57 @@
+# ProDeploy-SDN
+
+ProDeploy-SDN is a research prototype for network-aware CI/CD deployment control. It combines short-horizon online traffic forecasting with proactive SDN routing and deployment gating.
+
+The repository contains two separate areas:
+
+- `legacy/` keeps a clean reference copy of the original ELM and traffic-aware SDN prototypes.
+- `src/prodeploy_sdn/` contains the integrated implementation used by the new experiments.
+
+The source ZIP is never modified. Generated datasets, trained models, and runtime logs are ignored by Git so experiments do not pollute the implementation.
+
+## Main workflow
+
+1. ONOS port statistics are converted to capacity-normalized path telemetry.
+2. Deployment metadata and recent telemetry form a chronological feature window.
+3. An online multi-output P-ELM predicts future path utilization.
+4. The controller evaluates path, delay, and rollout candidates.
+5. ONOS flows are changed with a make-before-break update.
+6. The pipeline receives an executable deployment plan.
+7. Observations are evaluated before they are used for model updates.
+
+## Install
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -e '.[dev,analysis]'
+```
+
+## Run tests
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+## Useful commands
+
+```bash
+prodeploy synthetic-dataset --samples 600 --output data/collected/synthetic.csv
+prodeploy evaluate --dataset data/collected/synthetic.csv
+prodeploy benchmark --dataset data/collected/synthetic.csv --deployments 12
+prodeploy collect --rounds 120 --dataset data/collected/live.csv
+prodeploy serve
+```
+
+The Mininet topology and ONOS setup are documented in `mininet/README.md`. The HTTP deployment gate is intended to be called from Jenkins, GitHub Actions, GitLab CI, or another pipeline runner.
+
+## Documentation
+
+- `docs/ARCHITECTURE.md` describes the seven implementation stages and runtime control loop.
+- `docs/DATASET.md` defines every feature, target, and leakage-prevention rule.
+- `docs/EXPERIMENTS.md` gives the reproducible evaluation protocol.
+- `docs/LITERATURE_TO_IMPLEMENTATION.md` maps the EndNote literature to implemented design choices.
+
+## Evaluation rule
+
+Traffic observations are processed in time order. Every sample is predicted and scored before it is added to the training stream. The final test block is never used to select Knowledge Base entries or tune controller thresholds.

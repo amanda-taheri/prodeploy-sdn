@@ -1,0 +1,32 @@
+name: Network-aware deployment
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Request deployment plan
+        run: |
+          python3 examples/pipeline_client.py plan \
+            --gate-url "${{ vars.PRODEPLOY_GATE_URL }}" \
+            --request examples/deployment-request.json \
+            --output deployment-plan.json
+
+      - name: Apply deployment plan
+        run: |
+          DELAY=$(python3 -c "import json; print(json.load(open('deployment-plan.json'))['start_delay_seconds'])")
+          PARALLEL=$(python3 -c "import json; print(json.load(open('deployment-plan.json'))['rollout_parallelism'])")
+          sleep "${DELAY}"
+          iperf3 -c 10.0.0.2 -p 5201 -n 250M -P "${PARALLEL}"
+
+      - name: Report completion
+        if: always()
+        run: |
+          python3 examples/pipeline_client.py complete \
+            --gate-url "${{ vars.PRODEPLOY_GATE_URL }}" \
+            --deployment-id release-2026-07-31-001
+

@@ -1,0 +1,67 @@
+{
+  "onos": {
+    "base_url": "http://127.0.0.1:8181/onos/v1",
+    "username": "onos",
+    "password_env": "PRODEPLOY_ONOS_PASSWORD",
+    "request_timeout_seconds": 5.0
+  },
+  "telemetry": {
+    "sample_interval_seconds": 5.0,
+    "history_size": 32,
+    "horizon_steps": [1, 2, 3],
+    "lag_steps": [0, 1, 2, 3, 5]
+  },
+  "model": {
+    "hidden_size": 48,
+    "workers": 2,
+    "knowledge_base_size": 20,
+    "ridge": 0.001,
+    "recency_decay": 0.96,
+    "under_prediction_weight": 2.5,
+    "random_state": 42
+  },
+  "controller": {
+    "safe_utilization": 0.8,
+    "switch_margin": 0.08,
+    "cooldown_seconds": 10.0,
+    "uncertainty_multiplier": 1.5,
+    "max_defer_seconds": 15,
+    "switch_cost": 0.04,
+    "defer_cost_per_second": 0.003
+  },
+  "paths": [
+    {
+      "id": "upper",
+      "capacity_bps": 20000000,
+      "telemetry_ports": [
+        {"device_id": "of:0000000000000001", "port": 2},
+        {"device_id": "of:0000000000000002", "port": 2}
+      ],
+      "flows": [
+        {"device_id": "of:0000000000000001", "in_port": 1, "out_port": 2, "destination": "10.0.0.2/32"},
+        {"device_id": "of:0000000000000002", "in_port": 1, "out_port": 2, "destination": "10.0.0.2/32"},
+        {"device_id": "of:0000000000000004", "in_port": 2, "out_port": 1, "destination": "10.0.0.2/32"},
+        {"device_id": "of:0000000000000004", "in_port": 1, "out_port": 2, "destination": "10.0.0.1/32"},
+        {"device_id": "of:0000000000000002", "in_port": 2, "out_port": 1, "destination": "10.0.0.1/32"},
+        {"device_id": "of:0000000000000001", "in_port": 2, "out_port": 1, "destination": "10.0.0.1/32"}
+      ]
+    },
+    {
+      "id": "lower",
+      "capacity_bps": 20000000,
+      "telemetry_ports": [
+        {"device_id": "of:0000000000000001", "port": 3},
+        {"device_id": "of:0000000000000003", "port": 2}
+      ],
+      "flows": [
+        {"device_id": "of:0000000000000001", "in_port": 1, "out_port": 3, "destination": "10.0.0.2/32"},
+        {"device_id": "of:0000000000000003", "in_port": 1, "out_port": 2, "destination": "10.0.0.2/32"},
+        {"device_id": "of:0000000000000004", "in_port": 3, "out_port": 1, "destination": "10.0.0.2/32"},
+        {"device_id": "of:0000000000000004", "in_port": 1, "out_port": 3, "destination": "10.0.0.1/32"},
+        {"device_id": "of:0000000000000003", "in_port": 2, "out_port": 1, "destination": "10.0.0.1/32"},
+        {"device_id": "of:0000000000000001", "in_port": 3, "out_port": 1, "destination": "10.0.0.1/32"}
+      ]
+    }
+  ]
+}
+
