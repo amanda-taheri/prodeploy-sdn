@@ -612,6 +612,21 @@ def _forecast_lookup(forecast_rows: Iterable[dict], mode: str, step: int) -> dic
     )
 
 
+def _comparison_lookup(
+    comparison_rows: Iterable[dict],
+    scenario: str,
+    baseline_policy: str,
+    metric: str,
+) -> dict:
+    return next(
+        row
+        for row in comparison_rows
+        if row["scenario"] == scenario
+        and row["baseline_policy"] == baseline_policy
+        and row["metric"] == metric
+    )
+
+
 def _write_results_report(
     destination: Path,
     forecast_rows: Sequence[dict],
@@ -695,6 +710,56 @@ def _write_results_report(
             f"{row['relative_improvement_percent']:.2f}% | "
             f"[{row['ci95_low']:.4f}, {row['ci95_high']:.4f}] | "
             f"{row['sign_flip_p_value']:.4f} | {row['paired_cohens_dz']:.3f} |"
+        )
+
+    lines.extend(["", "## Paper-ready interpretation", ""])
+    if "mixed" in scenarios:
+        mixed_static_completion = _comparison_lookup(
+            comparison_rows, "mixed", "static", "mean_completion_seconds"
+        )
+        mixed_static_overload = _comparison_lookup(
+            comparison_rows, "mixed", "static", "overload_rate"
+        )
+        mixed_static_deadline = _comparison_lookup(
+            comparison_rows, "mixed", "static", "deadline_miss_rate"
+        )
+        mixed_reactive_completion = _comparison_lookup(
+            comparison_rows, "mixed", "reactive", "mean_completion_seconds"
+        )
+        mixed_reactive_overload = _comparison_lookup(
+            comparison_rows, "mixed", "reactive", "overload_rate"
+        )
+        mixed_reactive_switches = _comparison_lookup(
+            comparison_rows, "mixed", "reactive", "path_switches"
+        )
+        mixed_path_completion = _comparison_lookup(
+            comparison_rows, "mixed", "predictive_path", "mean_completion_seconds"
+        )
+        mixed_path_overload = _comparison_lookup(
+            comparison_rows, "mixed", "predictive_path", "overload_rate"
+        )
+        lines.extend(
+            [
+                f"- Against static routing in the mixed workload, the full predictive policy reduced mean completion time by {mixed_static_completion['relative_improvement_percent']:.2f}%, safe-limit violations by {mixed_static_overload['relative_improvement_percent']:.2f}%, and deadline misses by {mixed_static_deadline['relative_improvement_percent']:.2f}%.",
+                f"- Against reactive routing, it reduced safe-limit violations by {mixed_reactive_overload['relative_improvement_percent']:.2f}% and path switches by {mixed_reactive_switches['relative_improvement_percent']:.2f}%, while mean completion time increased by {abs(mixed_reactive_completion['relative_improvement_percent']):.2f}%.",
+                f"- Relative to predictive path-only routing, the full action space reduced safe-limit violations by {mixed_path_overload['relative_improvement_percent']:.2f}% (paired sign-flip p={mixed_path_overload['sign_flip_p_value']:.4f}) with a {abs(mixed_path_completion['relative_improvement_percent']):.2f}% completion-time cost.",
+            ]
+        )
+    if "burst_stress" in scenarios:
+        burst_delay = _summary_lookup(
+            summary_rows,
+            "burst_stress",
+            "predictive_full",
+            "deferred_deployments",
+        )
+        burst_reduction = _summary_lookup(
+            summary_rows,
+            "burst_stress",
+            "predictive_full",
+            "reduced_parallelism_deployments",
+        )
+        lines.append(
+            f"- In the burst-stress workload, the full policy selected {burst_delay['mean']:.2f} deferrals and {burst_reduction['mean']:.2f} parallelism reductions per seed on average. The resulting equivalence with path-only control is a null result and limits claims about scheduling gains."
         )
 
     lines.extend(
