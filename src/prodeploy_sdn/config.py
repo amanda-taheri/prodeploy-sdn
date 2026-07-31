@@ -65,6 +65,8 @@ class ControllerSettings:
     max_defer_seconds: int
     switch_cost: float
     defer_cost_per_second: float
+    rollout_reduction_cost: float
+    deadline_penalty_weight: float
 
 
 @dataclass(frozen=True)
@@ -125,6 +127,8 @@ def load_config(path: str | Path) -> AppConfig:
         max_defer_seconds=int(controller_raw.get("max_defer_seconds", 15)),
         switch_cost=float(controller_raw.get("switch_cost", 0.04)),
         defer_cost_per_second=float(controller_raw.get("defer_cost_per_second", 0.003)),
+        rollout_reduction_cost=float(controller_raw.get("rollout_reduction_cost", 0.025)),
+        deadline_penalty_weight=float(controller_raw.get("deadline_penalty_weight", 1.0)),
     )
 
     # Path definitions keep topology-specific port numbers out of controller code.

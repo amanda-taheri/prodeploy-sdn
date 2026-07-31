@@ -22,14 +22,19 @@ class SyntheticNetwork:
         path_capacities: dict[str, float] | None = None,
         interval_seconds: float = 5.0,
         random_state: int = 42,
+        started_at: datetime | None = None,
+        scenario: str = "mixed",
     ) -> None:
+        if scenario not in {"mixed", "burst_stress"}:
+            raise ValueError(f"Unknown synthetic scenario: {scenario}")
         self.path_capacities = path_capacities or {
             "upper": 20_000_000.0,
             "lower": 20_000_000.0,
         }
         self.interval_seconds = interval_seconds
         self.rng = np.random.default_rng(random_state)
-        self.started_at = datetime.now(timezone.utc)
+        self.started_at = started_at or datetime.now(timezone.utc)
+        self.scenario = scenario
         self.step = 0
         self.transfer: ActiveTransfer | None = None
 
@@ -91,6 +96,15 @@ class SyntheticNetwork:
         return snapshots
 
     def _background_utilization(self, path_index: int) -> float:
+        if self.scenario == "burst_stress":
+            # Short bursts reward waiting; longer plateaus exercise rollout shaping.
+            phase = path_index * math.pi / 3
+            periodic = 0.24 + 0.07 * math.sin(self.step / 10.0 + phase)
+            cycle_step = self.step % 96
+            short_burst = 0.52 if cycle_step in range(0, 8) else 0.0
+            sustained_load = 0.43 if cycle_step in range(36, 61) else 0.0
+            return periodic + short_burst + sustained_load
+
         # Periodic load, bursts, ramps, and drift exercise different forecast regimes.
         phase = path_index * math.pi / 2
         periodic = 0.24 + 0.12 * math.sin(self.step / 11.0 + phase)

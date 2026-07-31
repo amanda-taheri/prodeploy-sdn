@@ -31,7 +31,22 @@ prodeploy benchmark \
   --seed 2026
 ```
 
-Repeat the benchmark over at least 20 held-out seeds. Report the distribution and a paired statistical comparison, not only one favorable seed.
+The Stage 8 paper command performs the repeated run, controller ablations, statistical analysis, and figure generation in one step:
+
+```bash
+prodeploy --config config/paper.json paper-suite \
+  --dataset data/paper/synthetic_train.csv \
+  --output-dir results/stage8 \
+  --samples 2400 \
+  --seed-start 3101 \
+  --seeds 20 \
+  --deployments 30 \
+  --scenarios mixed burst_stress \
+  --bootstrap-samples 10000 \
+  --overwrite
+```
+
+Seeds 1001–1005 are reserved for implementation calibration. The final paper run uses the frozen, previously unseen seeds 3101–3120. Report distributions and paired comparisons rather than a favorable single seed.
 
 ## 3. ONOS and Mininet experiment
 
@@ -64,6 +79,8 @@ Compare the same trace and deployment requests under:
 
 The last three policies form an ablation study and show which control variable creates each improvement.
 
+The synthetic paper suite uses two complementary scenarios. `mixed` combines asynchronous bursts, ramps, and drift. `burst_stress` submits alternating deployments at the start of a short shared burst and a sustained-congestion window. The second scenario is an explicit stress test, not a claim about naturally occurring request timing.
+
 ## 5. Metrics
 
 Forecasting metrics:
@@ -84,3 +101,12 @@ Network and deployment metrics:
 ## 6. Fairness rules
 
 Use the same topology, bandwidth, traffic seed, deployment sequence, warm-up, and observation duration for each policy. Reset ONOS flows and the model between independent repetitions. Hyperparameters must be selected from training/validation runs and frozen before the final test seeds.
+
+## 7. Statistical reporting
+
+- Pair policies by scenario and random seed.
+- Report the mean, standard deviation, median, and bootstrap 95% confidence interval.
+- Compare the full predictive controller with each baseline using paired differences.
+- Report a two-sided sign-flip p-value and paired Cohen's dz.
+- Treat negative improvements as trade-offs rather than hiding them.
+- Keep synthetic conclusions separate from later ONOS/Mininet evidence.

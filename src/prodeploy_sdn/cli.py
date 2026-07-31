@@ -89,6 +89,8 @@ def build_live_service(
         max_defer_seconds=controller_settings.max_defer_seconds,
         switch_cost=controller_settings.switch_cost,
         defer_cost_per_second=controller_settings.defer_cost_per_second,
+        rollout_reduction_cost=controller_settings.rollout_reduction_cost,
+        deadline_penalty_weight=controller_settings.deadline_penalty_weight,
     )
     return DeploymentGateService(collector, controller, flow_manager, learning), model
 
@@ -209,6 +211,29 @@ def benchmark(args: argparse.Namespace) -> None:
     print(json.dumps({report.policy: report.to_dict() for report in reports}, indent=2))
 
 
+def paper_suite(args: argparse.Namespace) -> None:
+    # Matplotlib remains an optional dependency for non-paper commands.
+    from prodeploy_sdn.experiments.paper_suite import run_paper_suite
+
+    config = load_config(args.config)
+    seeds = tuple(range(args.seed_start, args.seed_start + args.seeds))
+    manifest = run_paper_suite(
+        config=config,
+        config_path=args.config,
+        dataset_path=args.dataset,
+        output_dir=args.output_dir,
+        dataset_samples=args.samples,
+        dataset_seed=args.dataset_seed,
+        benchmark_seeds=seeds,
+        deployments_per_seed=args.deployments,
+        batch_size=args.batch_size,
+        bootstrap_samples=args.bootstrap_samples,
+        benchmark_scenarios=tuple(args.scenarios),
+        overwrite=args.overwrite,
+    )
+    print(json.dumps(manifest, indent=2))
+
+
 def run_server(args: argparse.Namespace) -> None:
     config = load_config(args.config)
     model_path = Path(args.model) if args.model else None
@@ -299,6 +324,25 @@ def make_parser() -> argparse.ArgumentParser:
     comparison.add_argument("--batch-size", type=int, default=32)
     comparison.add_argument("--seed", type=int, default=2026)
     comparison.set_defaults(handler=benchmark)
+
+    paper = subparsers.add_parser("paper-suite")
+    paper.add_argument("--dataset", default="data/paper/synthetic_train.csv")
+    paper.add_argument("--output-dir", default="results/stage8")
+    paper.add_argument("--samples", type=int, default=2400)
+    paper.add_argument("--dataset-seed", type=int, default=42)
+    paper.add_argument("--seed-start", type=int, default=3101)
+    paper.add_argument("--seeds", type=int, default=20)
+    paper.add_argument("--deployments", type=int, default=30)
+    paper.add_argument("--batch-size", type=int, default=32)
+    paper.add_argument("--bootstrap-samples", type=int, default=10000)
+    paper.add_argument(
+        "--scenarios",
+        nargs="+",
+        choices=["mixed", "burst_stress"],
+        default=["mixed", "burst_stress"],
+    )
+    paper.add_argument("--overwrite", action="store_true")
+    paper.set_defaults(handler=paper_suite)
 
     server = subparsers.add_parser("serve")
     server.add_argument("--host", default="127.0.0.1")
