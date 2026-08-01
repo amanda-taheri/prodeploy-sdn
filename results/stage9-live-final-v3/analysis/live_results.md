@@ -54,6 +54,14 @@ No case activated a positive start delay or parallelism reduction. The live evid
 | 10 | 840 | 0.3554 | 0.4279 | 0.317 |
 | 15 | 840 | 0.3932 | 0.4696 | 0.243 |
 
+## Forecast model comparison
+
+The case-weighted overall live MAE was 0.2823 for persistence, 0.2548 for the moving average, and 0.3017 for the originally logged P-ELM checkpoint. Because each executed case produced only 6-12 labeled rows and reloaded the checkpoint, the configured 16-row update threshold was never reached within a case. A post-hoc continuous test-then-learn replay carried 52 updates across the recorded case sequence and reduced P-ELM MAE to 0.2453, compared with 0.2516 for online linear regression. This replay did not control the executed flows. Synthetic prequential P-ELM MAE was 0.1335, worse than persistence (0.0939) and online linear regression (0.0935), so the evidence does not support a general P-ELM accuracy claim. Full per-horizon and active-intent results are in `model-comparison/`.
+
+## Reactive sensitivity
+
+The executed reactive policy used a 0.08 utilization margin and a 10 s cooldown. A post-hoc replay of recorded reactive decisions produced 1.4 switches per case for cooldowns of 5 or 10 s and 0.6 for a 15 s cooldown; margins from 0.04 to 0.12 did not change replayed counts because the safe-limit condition dominated. This replay cannot estimate counterfactual retransmissions or completion time. Full outputs are in `reactive-sensitivity/`.
+
 ## Controller latency
 
 | Event | n | Mean (ms) | p95 (ms) |

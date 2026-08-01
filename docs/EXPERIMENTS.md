@@ -29,6 +29,15 @@ prodeploy benchmark \
   --dataset data/collected/synthetic-train.csv \
   --deployments 30 \
   --seed 2026
+
+python3 -m prodeploy_sdn.experiments.forecast_baselines \
+  --config config/paper.json \
+  --training-dataset data/paper/synthetic_train.csv \
+  --live-results results/stage9-live-final-v3
+
+python3 -m prodeploy_sdn.experiments.reactive_sensitivity \
+  --config config/default.json \
+  --live-results results/stage9-live-final-v3
 ```
 
 The Stage 8 paper command performs the repeated run, controller ablations, statistical analysis, and figure generation in one step:
@@ -89,6 +98,13 @@ Forecasting metrics:
 - under-prediction rate and asymmetric error;
 - prediction latency and online update latency.
 
+Forecast model comparisons use four explicit baselines:
+
+- persistence repeats the current utilization at every horizon;
+- moving average uses the mean of utilization lags 0, 1, 2, 3, and 5;
+- frozen multi-output ridge regression is fitted only on the chronological warm-up block;
+- online ridge regression scores each batch before adding it to expanding sufficient statistics.
+
 Network and deployment metrics:
 
 - safe-utilization violation rate and duration;
@@ -100,7 +116,7 @@ Network and deployment metrics:
 
 ## 6. Fairness rules
 
-Use the same topology, bandwidth, traffic seed, deployment sequence, warm-up, and observation duration for each policy. Reset ONOS flows and the model between independent repetitions. Hyperparameters must be selected from training/validation runs and frozen before the final test seeds.
+Use the same topology, bandwidth, traffic seed, deployment sequence, warm-up, and observation duration for each policy. Reset ONOS flows and the model between independent repetitions. Hyperparameters must be selected from training/validation runs and frozen before the final test seeds. The executed reactive controller uses capacity-normalized utilization, a 0.08 switching margin, and a 10 s cooldown. Post-hoc parameter replay is reported only as a switch-decision sensitivity check, not as counterfactual network performance.
 
 ## 7. Statistical reporting
 

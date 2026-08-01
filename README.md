@@ -42,6 +42,8 @@ prodeploy benchmark --dataset data/collected/synthetic.csv --deployments 12
 prodeploy --config config/paper.json paper-suite --overwrite
 prodeploy collect --rounds 120 --dataset data/collected/live.csv
 prodeploy serve
+python3 -m prodeploy_sdn.experiments.forecast_baselines
+python3 -m prodeploy_sdn.experiments.reactive_sensitivity
 ```
 
 The Mininet topology and ONOS setup are documented in `mininet/README.md`. The HTTP deployment gate is intended to be called from Jenkins, GitHub Actions, GitLab CI, or another pipeline runner.
@@ -59,4 +61,4 @@ The completed live evidence package is in `results/stage9-live-final-v3/`: 100 p
 
 ## Evaluation rule
 
-Traffic observations are processed in time order. Every sample is predicted and scored before it is added to the training stream. The final test block is never used to select Knowledge Base entries or tune controller thresholds.
+Traffic observations are processed in time order. Every sample is predicted and scored before it is added to the training stream. The final test block is never used to select Knowledge Base entries or tune controller thresholds. Forecast results are also compared with persistence, moving-average, frozen linear, and online linear baselines; the manuscript does not claim that P-ELM dominates them in raw MAE.
