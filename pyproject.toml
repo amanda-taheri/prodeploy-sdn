@@ -7,7 +7,11 @@ name = "prodeploy-sdn"
 version = "0.1.0"
 description = "Predictive network-aware deployment control for CI/CD pipelines"
 readme = "README.md"
+license = { file = "LICENSE" }
 requires-python = ">=3.10"
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+]
 dependencies = [
     "numpy>=1.26",
 ]
@@ -34,4 +38,3 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
-
