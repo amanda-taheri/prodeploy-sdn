@@ -54,3 +54,9 @@ The Mininet topology and ONOS setup are documented in `mininet/README.md`. The H
 ## Evaluation rule
 
 Traffic observations are processed in time order. Every sample is predicted and scored before it is added to the training stream. The final test block is never used to select Knowledge Base entries or tune controller thresholds.
+
+## License
+
+ProDeploy-SDN is released under the [MIT License](LICENSE).
+
+Copyright (c) 2026 Amanda Taheri.
