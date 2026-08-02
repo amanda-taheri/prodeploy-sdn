@@ -1,0 +1,51 @@
+{
+  "stage": 8,
+  "generated_at_utc": "2026-07-31T15:29:17.927291+00:00",
+  "code_commit": "cfaaff789abbb3495c59b0aef78855d843d56e33",
+  "config": "config/paper.json",
+  "config_sha256": "6f40c1c930fe2cfcd5b14b15be406f0f5f887c87b928a5c8379b9097cb7f9df5",
+  "dataset": "data/paper/synthetic_train.csv",
+  "dataset_sha256": "2dfdc9014408412a8b9e3f39236f01c680d6d994df6cb0bef919c86d81765850",
+  "dataset_rows": 4766,
+  "dataset_seed": 42,
+  "benchmark_seeds": [
+    3101,
+    3102,
+    3103,
+    3104,
+    3105,
+    3106,
+    3107,
+    3108,
+    3109,
+    3110,
+    3111,
+    3112,
+    3113,
+    3114,
+    3115,
+    3116,
+    3117,
+    3118,
+    3119,
+    3120
+  ],
+  "deployments_per_seed": 30,
+  "benchmark_scenarios": [
+    "mixed",
+    "burst_stress"
+  ],
+  "policies": [
+    "static",
+    "reactive",
+    "predictive_path",
+    "predictive_path_delay",
+    "predictive_full"
+  ],
+  "bootstrap_samples": 10000,
+  "python_version": "3.13.5",
+  "numpy_version": "2.3.2",
+  "platform": "macOS-26.6-arm64-arm-64bit-Mach-O",
+  "runtime_seconds": 10.7,
+  "synthetic_only": true
+}

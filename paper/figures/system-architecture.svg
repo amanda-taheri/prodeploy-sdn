@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2160" height="1170"
+     viewBox="0 0 2160 1170" role="img"
+     aria-labelledby="architecture-title architecture-description">
+  <title id="architecture-title">ProDeploy-SDN architecture</title>
+  <desc id="architecture-description">
+    Deployment intent and ONOS telemetry feed an online P-ELM predictor. Forecasts
+    and uncertainty feed a predictive planner, which controls deployment execution.
+    The selected timing and fan-out return to the CI/CD gate, while new counters and
+    delayed labels return to telemetry for chronological test-then-learn updates.
+  </desc>
+  <defs>
+    <marker id="arrowhead" markerWidth="14" markerHeight="14" refX="11" refY="5"
+            orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 12 5 L 0 10 z" fill="#405b66"/>
+    </marker>
+    <style>
+      .node-title {
+        fill: #14212a;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 48px;
+        font-weight: 700;
+        text-anchor: middle;
+        dominant-baseline: middle;
+      }
+      .node-detail {
+        fill: #26343b;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 31px;
+        font-weight: 400;
+        text-anchor: middle;
+        dominant-baseline: middle;
+      }
+      .signal-label {
+        fill: #26343b;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 36px;
+        font-weight: 700;
+        text-anchor: middle;
+        dominant-baseline: middle;
+      }
+      .signal-arrow {
+        fill: none;
+        stroke: #405b66;
+        stroke-width: 7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        marker-end: url(#arrowhead);
+      }
+    </style>
+  </defs>
+
+  <rect width="2160" height="1170" fill="#ffffff"/>
+
+
+    <g>
+      <rect x="50" y="220" width="450" height="260" rx="38"
+            fill="#e2f0fa" stroke="#26343b" stroke-width="6"/>
+      <text x="275" y="311" class="node-title">CI/CD gate</text>
+      <text x="275" y="367" class="node-detail"><tspan x="275" dy="0">Artifact, replicas, rollout</tspan><tspan x="275" dy="43">Deadline, requested fan-out</tspan></text>
+    </g>
+
+
+    <g>
+      <rect x="50" y="690" width="450" height="260" rx="38"
+            fill="#e6f3e8" stroke="#26343b" stroke-width="6"/>
+      <text x="275" y="781" class="node-title">ONOS telemetry</text>
+      <text x="275" y="837" class="node-detail"><tspan x="275" dy="0">Utilization, RTT, loss</tspan><tspan x="275" dy="43">Capacity, active flows</tspan></text>
+    </g>
+
+
+    <g>
+      <rect x="770" y="360" width="620" height="430" rx="38"
+            fill="#fff6d8" stroke="#26343b" stroke-width="6"/>
+      <text x="1080" y="510.5" class="node-title">Online P-ELM</text>
+      <text x="1080" y="595.5" class="node-detail"><tspan x="1080" dy="0">Lagged state + deployment intent</tspan><tspan x="1080" dy="43">Multi-horizon forecasts</tspan><tspan x="1080" dy="43">Ensemble uncertainty</tspan></text>
+    </g>
+
+
+    <g>
+      <rect x="1660" y="220" width="450" height="260" rx="38"
+            fill="#fbe5ec" stroke="#26343b" stroke-width="6"/>
+      <text x="1885" y="311" class="node-title">Predictive planner</text>
+      <text x="1885" y="367" class="node-detail"><tspan x="1885" dy="0">Path, delay, fan-out</tspan><tspan x="1885" dy="43">Uncertainty-guarded score</tspan></text>
+    </g>
+
+
+    <g>
+      <rect x="1660" y="690" width="450" height="260" rx="38"
+            fill="#ece8f8" stroke="#26343b" stroke-width="6"/>
+      <text x="1885" y="781" class="node-title">Execution</text>
+      <text x="1885" y="837" class="node-detail"><tspan x="1885" dy="0">CI/CD timing + fan-out</tspan><tspan x="1885" dy="43">Verified ONOS flow rules</tspan></text>
+    </g>
+
+  <!-- Forward control and observation signals. -->
+  <path class="signal-arrow" d="M 500 350 C 610 350, 675 455, 770 500"/>
+  <path class="signal-arrow" d="M 500 820 C 610 820, 675 700, 770 650"/>
+  <path class="signal-arrow" d="M 1390 500 C 1485 455, 1550 350, 1660 350"/>
+  <path class="signal-arrow" d="M 1885 480 L 1885 690"/>
+
+
+    <g>
+      <rect x="470" y="150" width="330" height="60" rx="22"
+            fill="#ffffff" stroke="#aebbc1" stroke-width="3"/>
+      <text x="635" y="180" class="signal-label">Deployment intent</text>
+    </g>
+
+    <g>
+      <rect x="450" y="595" width="320" height="60" rx="22"
+            fill="#ffffff" stroke="#aebbc1" stroke-width="3"/>
+      <text x="610" y="625" class="signal-label">Lagged path state</text>
+    </g>
+
+    <g>
+      <rect x="1315" y="150" width="420" height="60" rx="22"
+            fill="#ffffff" stroke="#aebbc1" stroke-width="3"/>
+      <text x="1525" y="180" class="signal-label">Forecast + uncertainty</text>
+    </g>
+
+    <g>
+      <rect x="1740" y="555" width="290" height="60" rx="22"
+            fill="#ffffff" stroke="#aebbc1" stroke-width="3"/>
+      <text x="1885" y="585" class="signal-label">Approved plan</text>
+    </g>
+
+  <!-- Feedback lanes are routed outside the nodes to avoid label collisions. -->
+  <path class="signal-arrow" d="M 1885 220 C 1885 70, 275 70, 275 220"/>
+  <path class="signal-arrow" d="M 1885 950 C 1885 1100, 275 1100, 275 950"/>
+
+
+    <g>
+      <rect x="865" y="58" width="430" height="60" rx="22"
+            fill="#ffffff" stroke="#aebbc1" stroke-width="3"/>
+      <text x="1080" y="88" class="signal-label">Start time + fan-out</text>
+    </g>
+
+    <g>
+      <rect x="835" y="1052" width="490" height="60" rx="22"
+            fill="#ffffff" stroke="#aebbc1" stroke-width="3"/>
+      <text x="1080" y="1082" class="signal-label">Counters + delayed labels</text>
+    </g>
+</svg>

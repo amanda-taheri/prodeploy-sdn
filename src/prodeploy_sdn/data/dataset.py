@@ -102,7 +102,7 @@ class CsvDatasetWriter:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         write_header = not self.path.exists() or self.path.stat().st_size == 0
         with self.path.open("a", newline="", encoding="utf-8") as stream:
-            writer = csv.DictWriter(stream, fieldnames=self.columns)
+            writer = csv.DictWriter(stream, fieldnames=self.columns, lineterminator="\n")
             if write_header:
                 writer.writeheader()
             writer.writerows(records)

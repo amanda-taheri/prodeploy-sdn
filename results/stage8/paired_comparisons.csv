@@ -1,0 +1,97 @@
+scenario,scenario_label,baseline_policy,baseline_label,reference_policy,reference_label,metric,n_pairs,mean_improvement,ci95_low,ci95_high,relative_improvement_percent,paired_cohens_dz,sign_flip_p_value
+mixed,Mixed workload,static,Static,predictive_full,Predictive full,mean_completion_seconds,20,14.691666666666672,10.633333333333336,18.466666666666665,4.577080845319073,1.5979309474067873,9.999000099990002e-05
+mixed,Mixed workload,static,Static,predictive_full,Predictive full,p95_completion_seconds,20,59.23750000000007,38.57437500000003,79.61312500000008,7.706317586795686,1.2311082682988403,9.999000099990002e-05
+mixed,Mixed workload,static,Static,predictive_full,Predictive full,deadline_miss_rate,20,0.03166666666666666,0.018333333333333333,0.04666666666666666,8.0168776371308,1.0058090859622062,0.0007999200079992001
+mixed,Mixed workload,static,Static,predictive_full,Predictive full,overload_rate,20,0.10538922881702557,0.09335416135429173,0.11741003933258568,16.211808085858408,3.7809240820155408,9.999000099990002e-05
+mixed,Mixed workload,static,Static,predictive_full,Predictive full,overload_time_seconds,20,1328.0,1202.5,1465.00625,19.96467095125343,4.256773914651428,9.999000099990002e-05
+mixed,Mixed workload,static,Static,predictive_full,Predictive full,mean_peak_utilization,20,0.04455995066868827,0.039572336292956124,0.049683891703647676,5.426757203671955,3.7892495096329815,9.999000099990002e-05
+mixed,Mixed workload,static,Static,predictive_full,Predictive full,p95_peak_utilization,20,0.0026287017964616135,0.0020756481238699957,0.0032186965772453857,0.2705412320199032,1.9507643364818938,9.999000099990002e-05
+mixed,Mixed workload,static,Static,predictive_full,Predictive full,mean_peak_rtt_ms,20,1.5880549682385687,1.4160806052260682,1.7735369280004272,10.766114759004855,3.8260764814692076,9.999000099990002e-05
+mixed,Mixed workload,static,Static,predictive_full,Predictive full,p95_peak_rtt_ms,20,0.30284682103136956,0.23821501289262864,0.3714585712670253,1.2820292213467195,1.9587481228711172,9.999000099990002e-05
+mixed,Mixed workload,static,Static,predictive_full,Predictive full,mean_peak_loss_percent,20,0.12470083148642316,0.10735436728475238,0.14394991039151564,18.08400618593205,2.9105648719901525,9.999000099990002e-05
+mixed,Mixed workload,static,Static,predictive_full,Predictive full,p95_peak_loss_percent,20,0.07572019445742276,0.05991635409014369,0.09247601754454353,4.263556266636169,1.9717973329115435,9.999000099990002e-05
+mixed,Mixed workload,static,Static,predictive_full,Predictive full,path_switches,20,-6.0,-7.35,-4.7,0.0,-1.938618517976592,9.999000099990002e-05
+mixed,Mixed workload,reactive,Reactive,predictive_full,Predictive full,mean_completion_seconds,20,-6.100000000000003,-9.583333333333336,-2.658333333333336,-2.032035088693336,-0.7485996509173504,0.0044995500449955
+mixed,Mixed workload,reactive,Reactive,predictive_full,Predictive full,p95_completion_seconds,20,2.912500000000054,-11.526249999999942,18.463125000000048,0.4088508308621039,0.0838870721725633,0.7166283371662834
+mixed,Mixed workload,reactive,Reactive,predictive_full,Predictive full,deadline_miss_rate,20,0.0,-0.009999999999999998,0.009999999999999998,0.0,0.0,1.0
+mixed,Mixed workload,reactive,Reactive,predictive_full,Predictive full,overload_rate,20,0.029748909027723265,0.018275279167032497,0.04184153464816818,5.178797287052717,1.0929613645635228,0.00019998000199980003
+mixed,Mixed workload,reactive,Reactive,predictive_full,Predictive full,overload_time_seconds,20,183.75,75.75,292.25,3.3363595097594194,0.7198839038393922,0.0053994600539946005
+mixed,Mixed workload,reactive,Reactive,predictive_full,Predictive full,mean_peak_utilization,20,0.014399538062834644,0.009979855553559364,0.01892673565118122,1.8205251143304342,1.361066273442261,9.999000099990002e-05
+mixed,Mixed workload,reactive,Reactive,predictive_full,Predictive full,p95_peak_utilization,20,3.298313066186775e-05,-0.0005157175087578249,0.0005910949705762293,0.003403656877718524,0.02531293121919495,0.9139086091390861
+mixed,Mixed workload,reactive,Reactive,predictive_full,Predictive full,mean_peak_rtt_ms,20,0.3507195973561988,0.19352685302177874,0.5185777689803321,2.5953934348930927,0.9173442001924464,0.00039996000399960006
+mixed,Mixed workload,reactive,Reactive,predictive_full,Predictive full,p95_peak_rtt_ms,20,0.003809184259631948,-0.05929383815966227,0.06714127726786275,0.01633201355258426,0.025502897788573658,0.8995100489951005
+mixed,Mixed workload,reactive,Reactive,predictive_full,Predictive full,mean_peak_loss_percent,20,0.01465310748373766,0.0006549007236450481,0.0292594934045563,2.5285057878604587,0.4380687756324929,0.06429357064293571
+mixed,Mixed workload,reactive,Reactive,predictive_full,Predictive full,p95_peak_loss_percent,20,0.0009562659013184315,-0.014773597860838865,0.01651344811943407,0.056210502714177386,0.025822250583771515,0.9052094790520948
+mixed,Mixed workload,reactive,Reactive,predictive_full,Predictive full,path_switches,20,814.85,770.45,862.0,99.26905037461168,7.595899032500112,9.999000099990002e-05
+mixed,Mixed workload,predictive_path,Predictive path,predictive_full,Predictive full,mean_completion_seconds,20,-6.5583333333333425,-10.20854166666668,-3.241458333333337,-2.188056049822068,-0.7971115141281399,0.000999900009999
+mixed,Mixed workload,predictive_path,Predictive path,predictive_full,Predictive full,p95_completion_seconds,20,7.899999999999989,-4.662500000000017,22.024999999999956,1.1012755279849435,0.25296203280366464,0.2913708629137086
+mixed,Mixed workload,predictive_path,Predictive path,predictive_full,Predictive full,deadline_miss_rate,20,0.0033333333333333296,-0.006666666666666673,0.01333333333333333,0.9090909090909082,0.13923991921155648,0.7651234876512348
+mixed,Mixed workload,predictive_path,Predictive path,predictive_full,Predictive full,overload_rate,20,0.015522546627214126,0.002391346134219438,0.030316856679126227,2.7708428962538867,0.4676101890976043,0.043495650434956505
+mixed,Mixed workload,predictive_path,Predictive path,predictive_full,Predictive full,overload_time_seconds,20,41.75,-90.25,188.0062499999999,0.7781194669648681,0.12435194080491198,0.57994200579942
+mixed,Mixed workload,predictive_path,Predictive path,predictive_full,Predictive full,mean_peak_utilization,20,0.0071251067907140975,0.001340406499460161,0.013730534335330452,0.9091848458162587,0.48873508952799544,0.0362963703629637
+mixed,Mixed workload,predictive_path,Predictive path,predictive_full,Predictive full,p95_peak_utilization,20,-0.00010771080068827654,-0.0006722440084176641,0.0005095625388534743,-0.011116708305742604,-0.0777172861203677,0.7375262473752625
+mixed,Mixed workload,predictive_path,Predictive path,predictive_full,Predictive full,mean_peak_rtt_ms,20,0.20581557792390148,0.003007107268368668,0.4416174031288288,1.539584668518903,0.3985386648792398,0.08739126087391261
+mixed,Mixed workload,predictive_path,Predictive path,predictive_full,Predictive full,p95_peak_rtt_ms,20,-0.012222424589026736,-0.07603456489622037,0.057440620228690446,-0.05244012722728923,-0.0771910328260459,0.7399260073992601
+mixed,Mixed workload,predictive_path,Predictive path,predictive_full,Predictive full,mean_peak_loss_percent,20,0.011099327785757543,-0.006628690615031123,0.030949773785644903,1.9270914547124798,0.2510547671289303,0.28657134286571345
+mixed,Mixed workload,predictive_path,Predictive path,predictive_full,Predictive full,p95_peak_loss_percent,20,-0.0029781646263139726,-0.018905611748104977,0.013953409214718396,-0.17546603387084994,-0.07628947329895036,0.7476252374762524
+mixed,Mixed workload,predictive_path,Predictive path,predictive_full,Predictive full,path_switches,20,-0.2,-1.25,0.85,-3.4482758620689653,-0.0805272726362023,0.792020797920208
+mixed,Mixed workload,predictive_path_delay,Predictive path + delay,predictive_full,Predictive full,mean_completion_seconds,20,-6.083333333333338,-9.566666666666677,-2.883125000000004,-2.0263705759888984,-0.763870758849648,0.0017998200179982
+mixed,Mixed workload,predictive_path_delay,Predictive path + delay,predictive_full,Predictive full,p95_completion_seconds,20,5.300000000000011,-6.0628125,19.02531250000007,0.7415180132913624,0.18088243730352502,0.46935306469353066
+mixed,Mixed workload,predictive_path_delay,Predictive path + delay,predictive_full,Predictive full,deadline_miss_rate,20,0.004999999999999996,-0.006666666666666668,0.014999999999999996,1.3574660633484152,0.20129909839395196,0.5596440355964404
+mixed,Mixed workload,predictive_path_delay,Predictive path + delay,predictive_full,Predictive full,overload_rate,20,0.015583462874003123,0.0017775715512149091,0.03276900511701168,2.78141426850142,0.42472503858668315,0.06259374062593741
+mixed,Mixed workload,predictive_path_delay,Predictive path + delay,predictive_full,Predictive full,overload_time_seconds,20,47.75,-92.25,205.0,0.888950944801266,0.13548093602858788,0.5786421357864213
+mixed,Mixed workload,predictive_path_delay,Predictive path + delay,predictive_full,Predictive full,mean_peak_utilization,20,0.007445595413054745,0.001771914094552758,0.0142926734123949,0.9496917691525891,0.5062256854869341,0.025597440255974404
+mixed,Mixed workload,predictive_path_delay,Predictive path + delay,predictive_full,Predictive full,p95_peak_utilization,20,7.392437390091878e-05,-0.0004025836484259751,0.0005990663211568985,0.007628219901805975,0.0617142826224463,0.7824217578242175
+mixed,Mixed workload,predictive_path_delay,Predictive path + delay,predictive_full,Predictive full,mean_peak_rtt_ms,20,0.22008797541800362,0.031171109319793323,0.46418311659183387,1.6445922148575278,0.4356272458929526,0.050294970502949704
+mixed,Mixed workload,predictive_path_delay,Predictive path + delay,predictive_full,Predictive full,p95_peak_rtt_ms,20,0.008569920833054745,-0.04717647036777179,0.07090208415168436,0.03673634307464615,0.06261553159934734,0.7858214178582141
+mixed,Mixed workload,predictive_path_delay,Predictive path + delay,predictive_full,Predictive full,mean_peak_loss_percent,20,0.01358501269167644,-0.0016682615649665764,0.03195856026062007,2.3485263811970376,0.34272674198591196,0.1471852814718528
+mixed,Mixed workload,predictive_path_delay,Predictive path + delay,predictive_full,Predictive full,p95_peak_loss_percent,20,0.0021649106081255585,-0.011080893922660689,0.017190153222370236,0.12716580072030204,0.06414721997707738,0.7761223877612239
+mixed,Mixed workload,predictive_path_delay,Predictive path + delay,predictive_full,Predictive full,path_switches,20,-0.6,-1.65,0.4,-11.11111111111111,-0.2484609667242715,0.3321667833216678
+burst_stress,Burst-stress workload,static,Static,predictive_full,Predictive full,mean_completion_seconds,20,-0.10000000000000711,-0.7083333333333315,0.49166666666665726,-0.030442944847533755,-0.07137109905390017,0.7398260173982601
+burst_stress,Burst-stress workload,static,Static,predictive_full,Predictive full,p95_completion_seconds,20,-0.5499999999999943,-2.6374999999999944,1.3000000000000058,-0.07155984191780304,-0.12008381107999995,0.6243375662433757
+burst_stress,Burst-stress workload,static,Static,predictive_full,Predictive full,deadline_miss_rate,20,0.0,-0.004999999999999999,0.004999999999999999,0.0,0.0,1.0
+burst_stress,Burst-stress workload,static,Static,predictive_full,Predictive full,overload_rate,20,0.0006380540101514065,-0.0007434960144555309,0.0029334890009469813,0.1503471163256311,0.13318911518504076,0.9459054094590541
+burst_stress,Burst-stress workload,static,Static,predictive_full,Predictive full,overload_time_seconds,20,-11.0,-21.5,-1.75,-0.16092458488771855,-0.4694910648981251,0.0491950804919508
+burst_stress,Burst-stress workload,static,Static,predictive_full,Predictive full,mean_peak_utilization,20,0.0005927978819552038,-0.0004704071317631753,0.0023094518876785254,0.09138213130138441,0.16798101372059673,0.7745225477452254
+burst_stress,Burst-stress workload,static,Static,predictive_full,Predictive full,p95_peak_utilization,20,8.879371164882688e-05,-0.0002279515886800047,0.00040057244213186196,0.009188607346201473,0.12120980417545277,0.6014398560143985
+burst_stress,Burst-stress workload,static,Static,predictive_full,Predictive full,mean_peak_rtt_ms,20,0.0006221121969118392,-0.03732923972253255,0.05428829912529745,0.005369506860812867,0.005627874868151485,0.9938006199380062
+burst_stress,Burst-stress workload,static,Static,predictive_full,Predictive full,p95_peak_rtt_ms,20,0.010210120712149084,-0.02565027878721887,0.046333811694251915,0.044365261154172685,0.12230957021776434,0.5965403459654035
+burst_stress,Burst-stress workload,static,Static,predictive_full,Predictive full,mean_peak_loss_percent,20,-0.0007324720286050662,-0.005387604216979395,0.004817964319640652,-0.1579556616103447,-0.06076843255818902,0.8248175182481752
+burst_stress,Burst-stress workload,static,Static,predictive_full,Predictive full,p95_peak_loss_percent,20,0.0025446489822892994,-0.006212591886031268,0.011328046470360117,0.15663340913287868,0.12419202262348644,0.5873412658734126
+burst_stress,Burst-stress workload,static,Static,predictive_full,Predictive full,path_switches,20,-3.45,-4.25,-2.6,0.0,-1.8110429929359793,9.999000099990002e-05
+burst_stress,Burst-stress workload,reactive,Reactive,predictive_full,Predictive full,mean_completion_seconds,20,-0.10000000000000427,-0.5583333333333315,0.3666666666666657,-0.03044294484753288,-0.09219005349936372,0.6777322267773223
+burst_stress,Burst-stress workload,reactive,Reactive,predictive_full,Predictive full,p95_completion_seconds,20,-0.7999999999999943,-2.024999999999994,0.46312500000001305,-0.10412091040720967,-0.2751869419652363,0.21337866213378662
+burst_stress,Burst-stress workload,reactive,Reactive,predictive_full,Predictive full,deadline_miss_rate,20,-0.0016666666666666663,-0.006666666666666665,0.0033333333333333327,-0.4273504273504272,-0.12689245413047318,1.0
+burst_stress,Burst-stress workload,reactive,Reactive,predictive_full,Predictive full,overload_rate,20,0.0008302569062666382,-0.0005735744671034193,0.0030904302836420937,0.19554805998084498,0.17545556039000826,0.7622237776222378
+burst_stress,Burst-stress workload,reactive,Reactive,predictive_full,Predictive full,overload_time_seconds,20,-7.75,-19.5,2.5,-0.11332480350941328,-0.30368814188899823,0.20637936206379362
+burst_stress,Burst-stress workload,reactive,Reactive,predictive_full,Predictive full,mean_peak_utilization,20,0.0005342177806431758,-0.0004249108602286536,0.0021350019342639298,0.08235921499203605,0.16204594191897378,0.8475152484751525
+burst_stress,Burst-stress workload,reactive,Reactive,predictive_full,Predictive full,p95_peak_utilization,20,-0.000104929173348145,-0.0004277048354078662,0.00021035443733297569,-0.010860524661222238,-0.139459314709029,0.541945805419458
+burst_stress,Burst-stress workload,reactive,Reactive,predictive_full,Predictive full,mean_peak_rtt_ms,20,0.002670507796781951,-0.029406346061198123,0.05015210662559349,0.023045320895462358,0.02716834055788275,0.9791020897910209
+burst_stress,Burst-stress workload,reactive,Reactive,predictive_full,Predictive full,p95_peak_rtt_ms,20,-0.011915357822838857,-0.04938333218535011,0.02414320403041567,-0.05182472267625222,-0.13919970588679428,0.5409459054094591
+burst_stress,Burst-stress workload,reactive,Reactive,predictive_full,Predictive full,mean_peak_loss_percent,20,-0.0010308249990112566,-0.005047829165130345,0.00378094520410384,-0.22243780732172053,-0.09847542181549851,0.7015298470152985
+burst_stress,Burst-stress workload,reactive,Reactive,predictive_full,Predictive full,p95_peak_loss_percent,20,-0.002906971561180083,-0.012083328098776765,0.005902123192043242,-0.17953830065425447,-0.1387449132754745,0.5428457154284572
+burst_stress,Burst-stress workload,reactive,Reactive,predictive_full,Predictive full,path_switches,20,996.2,940.39875,1054.3537499999998,99.65487920772271,7.425114817452263,9.999000099990002e-05
+burst_stress,Burst-stress workload,predictive_path,Predictive path,predictive_full,Predictive full,mean_completion_seconds,20,0.0,0.0,0.0,0.0,0.0,1.0
+burst_stress,Burst-stress workload,predictive_path,Predictive path,predictive_full,Predictive full,p95_completion_seconds,20,0.0,0.0,0.0,0.0,0.0,1.0
+burst_stress,Burst-stress workload,predictive_path,Predictive path,predictive_full,Predictive full,deadline_miss_rate,20,0.0,0.0,0.0,0.0,0.0,1.0
+burst_stress,Burst-stress workload,predictive_path,Predictive path,predictive_full,Predictive full,overload_rate,20,0.0,0.0,0.0,0.0,0.0,1.0
+burst_stress,Burst-stress workload,predictive_path,Predictive path,predictive_full,Predictive full,overload_time_seconds,20,0.0,0.0,0.0,0.0,0.0,1.0
+burst_stress,Burst-stress workload,predictive_path,Predictive path,predictive_full,Predictive full,mean_peak_utilization,20,0.0,0.0,0.0,0.0,0.0,1.0
+burst_stress,Burst-stress workload,predictive_path,Predictive path,predictive_full,Predictive full,p95_peak_utilization,20,0.0,0.0,0.0,0.0,0.0,1.0
+burst_stress,Burst-stress workload,predictive_path,Predictive path,predictive_full,Predictive full,mean_peak_rtt_ms,20,0.0,0.0,0.0,0.0,0.0,1.0
+burst_stress,Burst-stress workload,predictive_path,Predictive path,predictive_full,Predictive full,p95_peak_rtt_ms,20,0.0,0.0,0.0,0.0,0.0,1.0
+burst_stress,Burst-stress workload,predictive_path,Predictive path,predictive_full,Predictive full,mean_peak_loss_percent,20,0.0,0.0,0.0,0.0,0.0,1.0
+burst_stress,Burst-stress workload,predictive_path,Predictive path,predictive_full,Predictive full,p95_peak_loss_percent,20,0.0,0.0,0.0,0.0,0.0,1.0
+burst_stress,Burst-stress workload,predictive_path,Predictive path,predictive_full,Predictive full,path_switches,20,0.0,0.0,0.0,0.0,0.0,1.0
+burst_stress,Burst-stress workload,predictive_path_delay,Predictive path + delay,predictive_full,Predictive full,mean_completion_seconds,20,0.0,0.0,0.0,0.0,0.0,1.0
+burst_stress,Burst-stress workload,predictive_path_delay,Predictive path + delay,predictive_full,Predictive full,p95_completion_seconds,20,0.0,0.0,0.0,0.0,0.0,1.0
+burst_stress,Burst-stress workload,predictive_path_delay,Predictive path + delay,predictive_full,Predictive full,deadline_miss_rate,20,0.0,0.0,0.0,0.0,0.0,1.0
+burst_stress,Burst-stress workload,predictive_path_delay,Predictive path + delay,predictive_full,Predictive full,overload_rate,20,0.0,0.0,0.0,0.0,0.0,1.0
+burst_stress,Burst-stress workload,predictive_path_delay,Predictive path + delay,predictive_full,Predictive full,overload_time_seconds,20,0.0,0.0,0.0,0.0,0.0,1.0
+burst_stress,Burst-stress workload,predictive_path_delay,Predictive path + delay,predictive_full,Predictive full,mean_peak_utilization,20,0.0,0.0,0.0,0.0,0.0,1.0
+burst_stress,Burst-stress workload,predictive_path_delay,Predictive path + delay,predictive_full,Predictive full,p95_peak_utilization,20,0.0,0.0,0.0,0.0,0.0,1.0
+burst_stress,Burst-stress workload,predictive_path_delay,Predictive path + delay,predictive_full,Predictive full,mean_peak_rtt_ms,20,0.0,0.0,0.0,0.0,0.0,1.0
+burst_stress,Burst-stress workload,predictive_path_delay,Predictive path + delay,predictive_full,Predictive full,p95_peak_rtt_ms,20,0.0,0.0,0.0,0.0,0.0,1.0
+burst_stress,Burst-stress workload,predictive_path_delay,Predictive path + delay,predictive_full,Predictive full,mean_peak_loss_percent,20,0.0,0.0,0.0,0.0,0.0,1.0
+burst_stress,Burst-stress workload,predictive_path_delay,Predictive path + delay,predictive_full,Predictive full,p95_peak_loss_percent,20,0.0,0.0,0.0,0.0,0.0,1.0
+burst_stress,Burst-stress workload,predictive_path_delay,Predictive path + delay,predictive_full,Predictive full,path_switches,20,0.0,0.0,0.0,0.0,0.0,1.0

@@ -1,0 +1,263 @@
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+*** Error: Warning: sch_htb: quantum of class 50001 is big. Consider r2q change.
+SKIP r01-mixed-static already completed
+SKIP r01-mixed-reactive already completed
+SKIP r01-mixed-predictive_path already completed
+SKIP r01-mixed-predictive_path_delay already completed
+SKIP r01-mixed-predictive_full already completed
+SKIP r01-ramp_stress-static already completed
+SKIP r01-ramp_stress-reactive already completed
+SKIP r01-ramp_stress-predictive_path already completed
+SKIP r01-ramp_stress-predictive_path_delay already completed
+SKIP r01-ramp_stress-predictive_full already completed
+SKIP r02-mixed-static already completed
+SKIP r02-mixed-reactive already completed
+SKIP r02-mixed-predictive_path already completed
+[14/100] r02-mixed-predictive_path_delay attempt=1
+RESULT r02-mixed-predictive_path_delay completed=True completion=20.241s overload=0.600
+[15/100] r02-mixed-predictive_full attempt=1
+RESULT r02-mixed-predictive_full completed=True completion=20.194s overload=0.600
+[16/100] r02-ramp_stress-static attempt=1
+RESULT r02-ramp_stress-static completed=True completion=20.179s overload=0.600
+[17/100] r02-ramp_stress-reactive attempt=1
+RESULT r02-ramp_stress-reactive completed=True completion=20.195s overload=0.400
+[18/100] r02-ramp_stress-predictive_path attempt=1
+RESULT r02-ramp_stress-predictive_path completed=True completion=20.235s overload=0.800
+[19/100] r02-ramp_stress-predictive_path_delay attempt=1
+RESULT r02-ramp_stress-predictive_path_delay completed=True completion=20.229s overload=0.600
+[20/100] r02-ramp_stress-predictive_full attempt=1
+RESULT r02-ramp_stress-predictive_full completed=True completion=20.239s overload=0.600
+[21/100] r03-mixed-static attempt=1
+RESULT r03-mixed-static completed=True completion=15.155s overload=0.500
+[22/100] r03-mixed-reactive attempt=1
+RESULT r03-mixed-reactive completed=True completion=15.192s overload=0.750
+[23/100] r03-mixed-predictive_path attempt=1
+RESULT r03-mixed-predictive_path completed=True completion=15.225s overload=0.500
+[24/100] r03-mixed-predictive_path_delay attempt=1
+RESULT r03-mixed-predictive_path_delay completed=True completion=15.470s overload=0.500
+[25/100] r03-mixed-predictive_full attempt=1
+RESULT r03-mixed-predictive_full completed=True completion=15.209s overload=0.750
+[26/100] r03-ramp_stress-static attempt=1
+RESULT r03-ramp_stress-static completed=True completion=15.216s overload=0.500
+[27/100] r03-ramp_stress-reactive attempt=1
+RESULT r03-ramp_stress-reactive completed=True completion=15.261s overload=0.250
+[28/100] r03-ramp_stress-predictive_path attempt=1
+RESULT r03-ramp_stress-predictive_path completed=True completion=15.230s overload=0.500
+[29/100] r03-ramp_stress-predictive_path_delay attempt=1
+RESULT r03-ramp_stress-predictive_path_delay completed=True completion=15.228s overload=0.500
+[30/100] r03-ramp_stress-predictive_full attempt=1
+RESULT r03-ramp_stress-predictive_full completed=True completion=15.245s overload=0.750
+[31/100] r04-mixed-static attempt=1
+RESULT r04-mixed-static completed=True completion=10.170s overload=0.333
+[32/100] r04-mixed-reactive attempt=1
+RESULT r04-mixed-reactive completed=True completion=11.033s overload=0.333
+[33/100] r04-mixed-predictive_path attempt=1
+RESULT r04-mixed-predictive_path completed=True completion=10.243s overload=0.333
+[34/100] r04-mixed-predictive_path_delay attempt=1
+RESULT r04-mixed-predictive_path_delay completed=True completion=10.218s overload=0.333
+[35/100] r04-mixed-predictive_full attempt=1
+RESULT r04-mixed-predictive_full completed=True completion=10.243s overload=0.333
+[36/100] r04-ramp_stress-static attempt=1
+RESULT r04-ramp_stress-static completed=True completion=10.193s overload=0.333
+[37/100] r04-ramp_stress-reactive attempt=1
+RESULT r04-ramp_stress-reactive completed=True completion=10.220s overload=0.333
+[38/100] r04-ramp_stress-predictive_path attempt=1
+RESULT r04-ramp_stress-predictive_path completed=True completion=10.217s overload=0.333
+[39/100] r04-ramp_stress-predictive_path_delay attempt=1
+RESULT r04-ramp_stress-predictive_path_delay completed=True completion=10.225s overload=0.333
+[40/100] r04-ramp_stress-predictive_full attempt=1
+RESULT r04-ramp_stress-predictive_full completed=True completion=10.224s overload=0.333
+[41/100] r05-mixed-static attempt=1
+RESULT r05-mixed-static completed=True completion=6.204s overload=0.000
+[42/100] r05-mixed-reactive attempt=1
+RESULT r05-mixed-reactive completed=True completion=6.205s overload=0.500
+[43/100] r05-mixed-predictive_path attempt=1
+RESULT r05-mixed-predictive_path completed=True completion=6.180s overload=0.000
+[44/100] r05-mixed-predictive_path_delay attempt=1
+RESULT r05-mixed-predictive_path_delay completed=True completion=6.244s overload=0.000
+[45/100] r05-mixed-predictive_full attempt=1
+RESULT r05-mixed-predictive_full completed=True completion=6.234s overload=0.000
+[46/100] r05-ramp_stress-static attempt=1
+RESULT r05-ramp_stress-static completed=True completion=6.228s overload=0.500
+[47/100] r05-ramp_stress-reactive attempt=1
+RESULT r05-ramp_stress-reactive completed=True completion=6.177s overload=0.000
+[48/100] r05-ramp_stress-predictive_path attempt=1
+RESULT r05-ramp_stress-predictive_path completed=True completion=6.205s overload=0.000
+[49/100] r05-ramp_stress-predictive_path_delay attempt=1
+RESULT r05-ramp_stress-predictive_path_delay completed=True completion=6.234s overload=0.000
+[50/100] r05-ramp_stress-predictive_full attempt=1
+RESULT r05-ramp_stress-predictive_full completed=True completion=6.149s overload=0.500
+[51/100] r06-mixed-static attempt=1
+RESULT r06-mixed-static completed=True completion=21.039s overload=0.600
+[52/100] r06-mixed-reactive attempt=1
+RESULT r06-mixed-reactive completed=True completion=20.177s overload=0.400
+[53/100] r06-mixed-predictive_path attempt=1
+RESULT r06-mixed-predictive_path completed=True completion=20.213s overload=0.600
+[54/100] r06-mixed-predictive_path_delay attempt=1
+RESULT r06-mixed-predictive_path_delay completed=True completion=20.205s overload=0.800
+[55/100] r06-mixed-predictive_full attempt=1
+RESULT r06-mixed-predictive_full completed=True completion=20.208s overload=0.600
+[56/100] r06-ramp_stress-static attempt=1
+RESULT r06-ramp_stress-static completed=True completion=20.241s overload=0.600
+[57/100] r06-ramp_stress-reactive attempt=1
+RESULT r06-ramp_stress-reactive completed=True completion=20.226s overload=0.400
+[58/100] r06-ramp_stress-predictive_path attempt=1
+RESULT r06-ramp_stress-predictive_path completed=True completion=20.229s overload=0.600
+[59/100] r06-ramp_stress-predictive_path_delay attempt=1
+RESULT r06-ramp_stress-predictive_path_delay completed=True completion=20.172s overload=0.600
+[60/100] r06-ramp_stress-predictive_full attempt=1
+RESULT r06-ramp_stress-predictive_full completed=True completion=20.227s overload=0.600
+[61/100] r07-mixed-static attempt=1
+RESULT r07-mixed-static completed=True completion=10.166s overload=0.333
+[62/100] r07-mixed-reactive attempt=1
+RESULT r07-mixed-reactive completed=True completion=10.167s overload=0.333
+[63/100] r07-mixed-predictive_path attempt=1
+RESULT r07-mixed-predictive_path completed=True completion=10.175s overload=0.667
+[64/100] r07-mixed-predictive_path_delay attempt=1
+RESULT r07-mixed-predictive_path_delay completed=True completion=10.223s overload=0.333
+[65/100] r07-mixed-predictive_full attempt=1
+RESULT r07-mixed-predictive_full completed=True completion=10.238s overload=0.333
+[66/100] r07-ramp_stress-static attempt=1
+RESULT r07-ramp_stress-static completed=True completion=10.188s overload=0.333
+[67/100] r07-ramp_stress-reactive attempt=1
+RESULT r07-ramp_stress-reactive completed=True completion=10.073s overload=0.667
+[68/100] r07-ramp_stress-predictive_path attempt=1
+RESULT r07-ramp_stress-predictive_path completed=True completion=10.197s overload=0.333
+[69/100] r07-ramp_stress-predictive_path_delay attempt=1
+RESULT r07-ramp_stress-predictive_path_delay completed=True completion=10.182s overload=0.333
+[70/100] r07-ramp_stress-predictive_full attempt=1
+RESULT r07-ramp_stress-predictive_full completed=True completion=10.246s overload=0.333
+[71/100] r08-mixed-static attempt=1
+RESULT r08-mixed-static completed=True completion=6.247s overload=0.000
+[72/100] r08-mixed-reactive attempt=1
+RESULT r08-mixed-reactive completed=True completion=6.251s overload=0.500
+[73/100] r08-mixed-predictive_path attempt=1
+RESULT r08-mixed-predictive_path completed=True completion=6.209s overload=0.000
+[74/100] r08-mixed-predictive_path_delay attempt=1
+RESULT r08-mixed-predictive_path_delay completed=True completion=7.112s overload=0.000
+[75/100] r08-mixed-predictive_full attempt=1
+RESULT r08-mixed-predictive_full completed=True completion=6.209s overload=0.000
+[76/100] r08-ramp_stress-static attempt=1
+RESULT r08-ramp_stress-static completed=True completion=6.228s overload=0.000
+[77/100] r08-ramp_stress-reactive attempt=1
+RESULT r08-ramp_stress-reactive completed=True completion=6.248s overload=0.500
+[78/100] r08-ramp_stress-predictive_path attempt=1
+RESULT r08-ramp_stress-predictive_path completed=True completion=6.203s overload=0.000
+[79/100] r08-ramp_stress-predictive_path_delay attempt=1
+RESULT r08-ramp_stress-predictive_path_delay completed=True completion=6.178s overload=0.000
+[80/100] r08-ramp_stress-predictive_full attempt=1
+RESULT r08-ramp_stress-predictive_full completed=True completion=6.180s overload=0.000
+[81/100] r09-mixed-static attempt=1
+RESULT r09-mixed-static completed=True completion=6.192s overload=0.000
+[82/100] r09-mixed-reactive attempt=1
+RESULT r09-mixed-reactive completed=True completion=6.204s overload=0.500
+[83/100] r09-mixed-predictive_path attempt=1
+RESULT r09-mixed-predictive_path completed=True completion=6.207s overload=0.000
+[84/100] r09-mixed-predictive_path_delay attempt=1
+RESULT r09-mixed-predictive_path_delay completed=True completion=6.198s overload=0.000
+[85/100] r09-mixed-predictive_full attempt=1
+RESULT r09-mixed-predictive_full completed=True completion=6.191s overload=0.000
+[86/100] r09-ramp_stress-static attempt=1
+RESULT r09-ramp_stress-static completed=True completion=6.187s overload=0.000
+[87/100] r09-ramp_stress-reactive attempt=1
+RESULT r09-ramp_stress-reactive completed=True completion=6.205s overload=0.500
+[88/100] r09-ramp_stress-predictive_path attempt=1
+RESULT r09-ramp_stress-predictive_path completed=True completion=6.226s overload=0.000
+[89/100] r09-ramp_stress-predictive_path_delay attempt=1
+RESULT r09-ramp_stress-predictive_path_delay completed=True completion=6.242s overload=0.000
+[90/100] r09-ramp_stress-predictive_full attempt=1
+RESULT r09-ramp_stress-predictive_full completed=True completion=6.230s overload=0.000
+[91/100] r10-mixed-static attempt=1
+RESULT r10-mixed-static completed=True completion=15.172s overload=0.500
+[92/100] r10-mixed-reactive attempt=1
+RESULT r10-mixed-reactive completed=True completion=15.217s overload=0.750
+[93/100] r10-mixed-predictive_path attempt=1
+RESULT r10-mixed-predictive_path completed=True completion=15.181s overload=0.500
+[94/100] r10-mixed-predictive_path_delay attempt=1
+RESULT r10-mixed-predictive_path_delay completed=True completion=15.221s overload=0.500
+[95/100] r10-mixed-predictive_full attempt=1
+RESULT r10-mixed-predictive_full completed=True completion=15.221s overload=0.500
+[96/100] r10-ramp_stress-static attempt=1
+RESULT r10-ramp_stress-static completed=True completion=15.208s overload=0.500
+[97/100] r10-ramp_stress-reactive attempt=1
+RESULT r10-ramp_stress-reactive completed=True completion=15.218s overload=0.750
+[98/100] r10-ramp_stress-predictive_path attempt=1
+RESULT r10-ramp_stress-predictive_path completed=True completion=15.229s overload=0.500
+[99/100] r10-ramp_stress-predictive_path_delay attempt=1
+RESULT r10-ramp_stress-predictive_path_delay completed=True completion=15.213s overload=0.500
+[100/100] r10-ramp_stress-predictive_full attempt=1
+RESULT r10-ramp_stress-predictive_full completed=True completion=15.251s overload=0.500
+{
+  "stage": 9,
+  "live_testbed": true,
+  "started_at_utc": "2026-07-31T22:19:47.301781+00:00",
+  "finished_at_utc": "2026-07-31T23:57:49.411293+00:00",
+  "platform": "Linux-7.0.0-22-generic-aarch64-with-glibc2.43",
+  "python_version": "3.14.4",
+  "topology": "four-switch dual-path Mininet topology",
+  "controller": "ONOS 2.7.0",
+  "link_capacity_mbps": 20.0,
+  "sample_interval_seconds": 5.0,
+  "safe_utilization": 0.8,
+  "repetitions": 10,
+  "seeds": [
+    5101,
+    5102,
+    5103,
+    5104,
+    5105,
+    5106,
+    5107,
+    5108,
+    5109,
+    5110
+  ],
+  "scenarios": [
+    "mixed",
+    "ramp_stress"
+  ],
+  "policies": [
+    "static",
+    "reactive",
+    "predictive_path",
+    "predictive_path_delay",
+    "predictive_full"
+  ],
+  "cases_completed": 100,
+  "onos_resources_at_end": "onos 10.07% 823.5MiB / 3.302GiB",
+  "pretrained_on_synthetic_dataset": "/home/amanda/prodeploy-live/data/paper/synthetic_train.csv",
+  "online_test_then_learn": true,
+  "resumed": true
+}

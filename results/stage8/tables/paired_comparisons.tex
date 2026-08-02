@@ -1,0 +1,30 @@
+\begin{tabular}{lllrrr}
+\toprule
+Scenario & Baseline & Metric & Improvement & 95\% CI & $p$ \\
+\midrule
+Mixed workload & Static & mean\_completion\_seconds & 14.6917 & [10.6333, 18.4667] & 0.0001 \\
+Mixed workload & Static & overload\_rate & 0.1054 & [0.0934, 0.1174] & 0.0001 \\
+Mixed workload & Static & path\_switches & -6.0000 & [-7.3500, -4.7000] & 0.0001 \\
+Mixed workload & Reactive & mean\_completion\_seconds & -6.1000 & [-9.5833, -2.6583] & 0.0045 \\
+Mixed workload & Reactive & overload\_rate & 0.0297 & [0.0183, 0.0418] & 0.0002 \\
+Mixed workload & Reactive & path\_switches & 814.8500 & [770.4500, 862.0000] & 0.0001 \\
+Mixed workload & Predictive path & mean\_completion\_seconds & -6.5583 & [-10.2085, -3.2415] & 0.0010 \\
+Mixed workload & Predictive path & overload\_rate & 0.0155 & [0.0024, 0.0303] & 0.0435 \\
+Mixed workload & Predictive path & path\_switches & -0.2000 & [-1.2500, 0.8500] & 0.7920 \\
+Mixed workload & Predictive path + delay & mean\_completion\_seconds & -6.0833 & [-9.5667, -2.8831] & 0.0018 \\
+Mixed workload & Predictive path + delay & overload\_rate & 0.0156 & [0.0018, 0.0328] & 0.0626 \\
+Mixed workload & Predictive path + delay & path\_switches & -0.6000 & [-1.6500, 0.4000] & 0.3322 \\
+Burst-stress workload & Static & mean\_completion\_seconds & -0.1000 & [-0.7083, 0.4917] & 0.7398 \\
+Burst-stress workload & Static & overload\_rate & 0.0006 & [-0.0007, 0.0029] & 0.9459 \\
+Burst-stress workload & Static & path\_switches & -3.4500 & [-4.2500, -2.6000] & 0.0001 \\
+Burst-stress workload & Reactive & mean\_completion\_seconds & -0.1000 & [-0.5583, 0.3667] & 0.6777 \\
+Burst-stress workload & Reactive & overload\_rate & 0.0008 & [-0.0006, 0.0031] & 0.7622 \\
+Burst-stress workload & Reactive & path\_switches & 996.2000 & [940.3987, 1054.3537] & 0.0001 \\
+Burst-stress workload & Predictive path & mean\_completion\_seconds & 0.0000 & [0.0000, 0.0000] & 1.0000 \\
+Burst-stress workload & Predictive path & overload\_rate & 0.0000 & [0.0000, 0.0000] & 1.0000 \\
+Burst-stress workload & Predictive path & path\_switches & 0.0000 & [0.0000, 0.0000] & 1.0000 \\
+Burst-stress workload & Predictive path + delay & mean\_completion\_seconds & 0.0000 & [0.0000, 0.0000] & 1.0000 \\
+Burst-stress workload & Predictive path + delay & overload\_rate & 0.0000 & [0.0000, 0.0000] & 1.0000 \\
+Burst-stress workload & Predictive path + delay & path\_switches & 0.0000 & [0.0000, 0.0000] & 1.0000 \\
+\bottomrule
+\end{tabular}

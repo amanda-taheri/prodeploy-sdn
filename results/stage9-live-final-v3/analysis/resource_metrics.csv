@@ -1,0 +1,4 @@
+metric,n,total_samples,excluded_failed_attempt_samples,mean,p95,max
+onos_cpu_percent,614,658,44,19.23623778501629,46.13450000000004,171.15
+onos_memory_mib,614,658,44,812.1791530944625,831.235,838.0
+runner_rss_mib,614,658,44,64.88510280944625,64.90234375,65.59765625

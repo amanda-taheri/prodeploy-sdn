@@ -22,11 +22,18 @@ class BenchmarkMetrics:
     p95_completion_seconds: float
     deadline_miss_rate: float
     overload_rate: float
+    overload_time_seconds: float
     mean_peak_utilization: float
     p95_peak_utilization: float
+    mean_peak_rtt_ms: float
+    p95_peak_rtt_ms: float
+    mean_peak_loss_percent: float
+    p95_peak_loss_percent: float
     path_switches: int
     deferred_deployments: int
     reduced_parallelism_deployments: int
+    mean_selected_delay_seconds: float
+    mean_selected_parallelism: float
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -46,12 +53,20 @@ def run_synthetic_benchmark(
     model: OnlineParallelELMRegressor,
     deployments: int = 12,
     random_state: int = 2026,
+    scenario: str = "mixed",
 ) -> list[BenchmarkMetrics]:
     if deployments < 1:
         raise ValueError("deployments must be positive")
+    policies = (
+        "static",
+        "reactive",
+        "predictive_path",
+        "predictive_path_delay",
+        "predictive_full",
+    )
     return [
-        _run_policy(config, model, "reactive", deployments, random_state),
-        _run_policy(config, model, "predictive", deployments, random_state),
+        _run_policy(config, model, policy, deployments, random_state, scenario)
+        for policy in policies
     ]
 
 
@@ -61,12 +76,14 @@ def _run_policy(
     policy: str,
     deployment_limit: int,
     random_state: int,
+    scenario: str,
 ) -> BenchmarkMetrics:
     interval = config.telemetry.sample_interval_seconds
     network = SyntheticNetwork(
         path_capacities={path.path_id: path.capacity_bps for path in config.paths},
         interval_seconds=interval,
         random_state=random_state,
+        scenario=scenario,
     )
     clock = [0.0]
     reactive = ReactiveController(
@@ -86,6 +103,8 @@ def _run_policy(
         max_defer_seconds=config.controller.max_defer_seconds,
         switch_cost=config.controller.switch_cost,
         defer_cost_per_second=config.controller.defer_cost_per_second,
+        rollout_reduction_cost=config.controller.rollout_reduction_cost,
+        deadline_penalty_weight=config.controller.deadline_penalty_weight,
     )
     # Both policies receive the same background noise and deployment sequence.
     workload_rng = np.random.default_rng(random_state + 10_000)
@@ -96,12 +115,16 @@ def _run_policy(
     completion_times: list[float] = []
     deadline_misses = 0
     peaks: list[float] = []
+    peak_rtt_values: list[float] = []
+    peak_loss_values: list[float] = []
     overload_ticks = 0
     switches = 0
     deferred = 0
     reduced = 0
+    selected_delays: list[float] = []
+    selected_parallelism: list[int] = []
     next_request_step = 8
-    max_steps = 6000
+    max_steps = 10_000
 
     for step in range(max_steps):
         clock[0] = step * interval
@@ -109,6 +132,8 @@ def _run_policy(
         snapshots = network.advance()
         peak = max(snapshot.utilization for snapshot in snapshots)
         peaks.append(peak)
+        peak_rtt_values.append(max(snapshot.rtt_ms for snapshot in snapshots))
+        peak_loss_values.append(max(snapshot.loss_percent for snapshot in snapshots))
         overload_ticks += int(peak > config.controller.safe_utilization)
 
         if was_active and network.transfer is None and active_request is not None:
@@ -118,7 +143,10 @@ def _run_policy(
             active_request = None
             next_request_step = step + 5
 
-        if policy == "reactive":
+        if policy == "static":
+            if current_path is None:
+                current_path = snapshots[0].path_id
+        elif policy == "reactive":
             decision = reactive.choose(snapshots)
             if decision.should_switch and current_path is not None:
                 switches += 1
@@ -140,11 +168,18 @@ def _run_policy(
             and pending is None
             and network.transfer is None
             and active_request is None
+            and _scenario_accepts_request(scenario, network.step, requested)
         )
         if ready_for_request:
             intent = _next_intent(workload_rng, requested, network.timestamp)
-            if policy == "predictive":
-                plan = predictive.plan(snapshots, intent, current_path)
+            if policy.startswith("predictive_"):
+                plan = predictive.plan(
+                    snapshots,
+                    intent,
+                    current_path,
+                    allow_delay=policy in {"predictive_path_delay", "predictive_full"},
+                    allow_parallelism_reduction=policy == "predictive_full",
+                )
                 if plan.should_switch_path and current_path is not None:
                     switches += 1
                 current_path = plan.path_id
@@ -155,6 +190,9 @@ def _run_policy(
             else:
                 delay_steps = 0
                 parallelism = intent.parallelism
+
+            selected_delays.append(delay_steps * interval)
+            selected_parallelism.append(parallelism)
 
             pending = PendingDeployment(
                 intent=intent,
@@ -173,6 +211,8 @@ def _run_policy(
 
     completion_array = np.asarray(completion_times, dtype=float)
     peak_array = np.asarray(peaks, dtype=float)
+    rtt_array = np.asarray(peak_rtt_values, dtype=float)
+    loss_array = np.asarray(peak_loss_values, dtype=float)
     return BenchmarkMetrics(
         policy=policy,
         completed_deployments=len(completion_times),
@@ -180,12 +220,34 @@ def _run_policy(
         p95_completion_seconds=float(np.percentile(completion_array, 95)),
         deadline_miss_rate=deadline_misses / len(completion_times),
         overload_rate=overload_ticks / len(peaks),
+        overload_time_seconds=overload_ticks * interval,
         mean_peak_utilization=float(np.mean(peak_array)),
         p95_peak_utilization=float(np.percentile(peak_array, 95)),
+        mean_peak_rtt_ms=float(np.mean(rtt_array)),
+        p95_peak_rtt_ms=float(np.percentile(rtt_array, 95)),
+        mean_peak_loss_percent=float(np.mean(loss_array)),
+        p95_peak_loss_percent=float(np.percentile(loss_array, 95)),
         path_switches=switches,
         deferred_deployments=deferred,
         reduced_parallelism_deployments=reduced,
+        mean_selected_delay_seconds=float(np.mean(selected_delays)),
+        mean_selected_parallelism=float(np.mean(selected_parallelism)),
     )
+
+
+def _scenario_accepts_request(
+    scenario: str,
+    network_step: int,
+    request_index: int,
+) -> bool:
+    if scenario == "mixed":
+        return True
+    if scenario == "burst_stress":
+        # Alternate between a short burst and a sustained-congestion window.
+        cycle_step = network_step % 96
+        target_steps = {1, 2, 3} if request_index % 2 == 0 else {37, 38, 39}
+        return cycle_step in target_steps
+    raise ValueError(f"Unknown synthetic scenario: {scenario}")
 
 
 def _next_intent(
@@ -204,6 +266,6 @@ def _next_intent(
         source_host="h1",
         target_hosts=tuple(f"node-{number + 1}" for number in range(replicas)),
         rollout=str(rng.choice(["rolling", "canary", "full"])),
-        deadline_seconds=float(rng.choice([120, 180, 240])),
+        deadline_seconds=float(rng.choice([180, 240, 300, 480, 600])),
         requested_at=requested_at.astimezone(timezone.utc),
     )

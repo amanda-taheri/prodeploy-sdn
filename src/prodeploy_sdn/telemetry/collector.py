@@ -5,7 +5,7 @@ from typing import Any
 
 from prodeploy_sdn.config import PathSettings
 from prodeploy_sdn.domain import PathSnapshot, PortMetric
-from prodeploy_sdn.telemetry.onos import OnosClient
+from prodeploy_sdn.telemetry.onos import OnosClient, OnosRequestError
 from prodeploy_sdn.telemetry.probes import ProbeFileStore
 
 
@@ -23,11 +23,17 @@ class OnosTelemetryCollector:
         self.paths = paths
         self.sample_interval_seconds = sample_interval_seconds
         self.probe_store = probe_store
+        self.use_cumulative_statistics = False
+        self.previous_port_counters: dict[tuple[str, int], dict[str, int | float]] = {}
 
     def collect(self) -> list[PathSnapshot]:
         timestamp = datetime.now(timezone.utc)
-        statistics = self.client.delta_port_statistics()
-        port_metrics = self._parse_port_metrics(statistics)
+        statistics, cumulative = self._read_statistics()
+        port_metrics = (
+            self._parse_cumulative_port_metrics(statistics)
+            if cumulative
+            else self._parse_port_metrics(statistics)
+        )
         flow_counts = self._path_flow_counts()
         probes = self.probe_store.read() if self.probe_store else {}
 
@@ -54,6 +60,66 @@ class OnosTelemetryCollector:
                 )
             )
         return snapshots
+
+    def _read_statistics(self) -> tuple[dict[str, Any], bool]:
+        if self.use_cumulative_statistics:
+            return self.client.port_statistics(), True
+        try:
+            return self.client.delta_port_statistics(), False
+        except OnosRequestError:
+            # ONOS 2.7 can fail to encode delta statistics from newer OVS releases.
+            self.use_cumulative_statistics = True
+            return self.client.port_statistics(), True
+
+    def _parse_cumulative_port_metrics(
+        self,
+        payload: dict[str, Any],
+    ) -> dict[tuple[str, int], PortMetric]:
+        result: dict[tuple[str, int], PortMetric] = {}
+        counter_names = (
+            "bytesReceived",
+            "bytesSent",
+            "packetsReceived",
+            "packetsSent",
+            "packetsRxDropped",
+            "packetsTxDropped",
+            "packetsRxErrors",
+            "packetsTxErrors",
+        )
+        for device in payload.get("statistics", []):
+            device_id = str(device.get("device", ""))
+            for raw_port in device.get("ports", []):
+                try:
+                    port = int(raw_port.get("port"))
+                except (TypeError, ValueError):
+                    continue
+                key = (device_id, port)
+                current = {name: int(raw_port.get(name, 0) or 0) for name in counter_names}
+                current["durationSec"] = float(raw_port.get("durationSec", 0.0) or 0.0)
+                previous = self.previous_port_counters.get(key)
+                self.previous_port_counters[key] = current
+                if previous is None:
+                    deltas = {name: 0 for name in counter_names}
+                    interval = self.sample_interval_seconds
+                else:
+                    deltas = {
+                        name: max(0, int(current[name]) - int(previous[name]))
+                        for name in counter_names
+                    }
+                    duration_delta = float(current["durationSec"]) - float(previous["durationSec"])
+                    interval = duration_delta if duration_delta > 0.0 else self.sample_interval_seconds
+                result[key] = PortMetric(
+                    device_id=device_id,
+                    port=port,
+                    interval_seconds=interval,
+                    received_bytes=deltas["bytesReceived"],
+                    sent_bytes=deltas["bytesSent"],
+                    received_packets=deltas["packetsReceived"],
+                    sent_packets=deltas["packetsSent"],
+                    packets_dropped=deltas["packetsRxDropped"] + deltas["packetsTxDropped"],
+                    packets_in_error=deltas["packetsRxErrors"] + deltas["packetsTxErrors"],
+                )
+        return result
 
     def _path_flow_counts(self) -> dict[str, int]:
         device_flows: dict[str, list[dict[str, Any]]] = {}

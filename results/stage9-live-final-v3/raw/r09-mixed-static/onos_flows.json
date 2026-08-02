@@ -1,0 +1,1544 @@
+{
+  "flows": [
+    {
+      "groupId": 0,
+      "state": "ADDED",
+      "life": 4607,
+      "liveType": "UNKNOWN",
+      "lastSeen": 1785541001327,
+      "packets": 0,
+      "bytes": 0,
+      "id": "50102546443466143",
+      "appId": "org.prodeploy.background.lower",
+      "priority": 30001,
+      "timeout": 0,
+      "isPermanent": true,
+      "deviceId": "of:0000000000000003",
+      "tableId": 0,
+      "tableName": "0",
+      "treatment": {
+        "instructions": [
+          {
+            "type": "OUTPUT",
+            "port": "3"
+          }
+        ],
+        "deferred": []
+      },
+      "selector": {
+        "criteria": [
+          {
+            "type": "IN_PORT",
+            "port": 2
+          },
+          {
+            "type": "ETH_TYPE",
+            "ethType": "0x806"
+          }
+        ]
+      }
+    },
+    {
+      "groupId": 0,
+      "state": "ADDED",
+      "life": 4610,
+      "liveType": "UNKNOWN",
+      "lastSeen": 1785541001327,
+      "packets": 2975,
+      "bytes": 413525,
+      "id": "281476661728682",
+      "appId": "org.onosproject.core",
+      "priority": 40000,
+      "timeout": 0,
+      "isPermanent": true,
+      "deviceId": "of:0000000000000003",
+      "tableId": 0,
+      "tableName": "0",
+      "treatment": {
+        "instructions": [
+          {
+            "type": "OUTPUT",
+            "port": "CONTROLLER"
+          }
+        ],
+        "clearDeferred": true,
+        "deferred": []
+      },
+      "selector": {
+        "criteria": [
+          {
+            "type": "ETH_TYPE",
+            "ethType": "0x88cc"
+          }
+        ]
+      }
+    },
+    {
+      "groupId": 0,
+      "state": "ADDED",
+      "life": 4608,
+      "liveType": "UNKNOWN",
+      "lastSeen": 1785541001327,
+      "packets": 0,
+      "bytes": 0,
+      "id": "50102547249242845",
+      "appId": "org.prodeploy.background.lower",
+      "priority": 30001,
+      "timeout": 0,
+      "isPermanent": true,
+      "deviceId": "of:0000000000000003",
+      "tableId": 0,
+      "tableName": "0",
+      "treatment": {
+        "instructions": [
+          {
+            "type": "OUTPUT",
+            "port": "2"
+          }
+        ],
+        "deferred": []
+      },
+      "selector": {
+        "criteria": [
+          {
+            "type": "IN_PORT",
+            "port": 3
+          },
+          {
+            "type": "ETH_TYPE",
+            "ethType": "0x806"
+          }
+        ]
+      }
+    },
+    {
+      "groupId": 0,
+      "state": "ADDED",
+      "life": 4608,
+      "liveType": "UNKNOWN",
+      "lastSeen": 1785541001327,
+      "packets": 0,
+      "bytes": 0,
+      "id": "50102546675589864",
+      "appId": "org.prodeploy.background.lower",
+      "priority": 30001,
+      "timeout": 0,
+      "isPermanent": true,
+      "deviceId": "of:0000000000000003",
+      "tableId": 0,
+      "tableName": "0",
+      "treatment": {
+        "instructions": [
+          {
+            "type": "OUTPUT",
+            "port": "2"
+          }
+        ],
+        "deferred": []
+      },
+      "selector": {
+        "criteria": [
+          {
+            "type": "IN_PORT",
+            "port": 3
+          },
+          {
+            "type": "ETH_TYPE",
+            "ethType": "0x800"
+          },
+          {
+            "type": "IPV4_DST",
+            "ip": "10.0.0.22/32"
+          }
+        ]
+      }
+    },
+    {
+      "groupId": 0,
+      "state": "ADDED",
+      "life": 4610,
+      "liveType": "UNKNOWN",
+      "lastSeen": 1785541001327,
+      "packets": 2718,
+      "bytes": 114156,
+      "id": "281477764386537",
+      "appId": "org.onosproject.core",
+      "priority": 40000,
+      "timeout": 0,
+      "isPermanent": true,
+      "deviceId": "of:0000000000000003",
+      "tableId": 0,
+      "tableName": "0",
+      "treatment": {
+        "instructions": [
+          {
+            "type": "OUTPUT",
+            "port": "CONTROLLER"
+          }
+        ],
+        "clearDeferred": true,
+        "deferred": []
+      },
+      "selector": {
+        "criteria": [
+          {
+            "type": "ETH_TYPE",
+            "ethType": "0x806"
+          }
+        ]
+      }
+    },
+    {
+      "groupId": 0,
+      "state": "ADDED",
+      "life": 4610,
+      "liveType": "UNKNOWN",
+      "lastSeen": 1785541001327,
+      "packets": 2974,
+      "bytes": 413386,
+      "id": "281476156249461",
+      "appId": "org.onosproject.core",
+      "priority": 40000,
+      "timeout": 0,
+      "isPermanent": true,
+      "deviceId": "of:0000000000000003",
+      "tableId": 0,
+      "tableName": "0",
+      "treatment": {
+        "instructions": [
+          {
+            "type": "OUTPUT",
+            "port": "CONTROLLER"
+          }
+        ],
+        "clearDeferred": true,
+        "deferred": []
+      },
+      "selector": {
+        "criteria": [
+          {
+            "type": "ETH_TYPE",
+            "ethType": "0x8942"
+          }
+        ]
+      }
+    },
+    {
+      "groupId": 0,
+      "state": "ADDED",
+      "life": 4607,
+      "liveType": "UNKNOWN",
+      "lastSeen": 1785541001328,
+      "packets": 0,
+      "bytes": 0,
+      "id": "50102546103764733",
+      "appId": "org.prodeploy.background.lower",
+      "priority": 30001,
+      "timeout": 0,
+      "isPermanent": true,
+      "deviceId": "of:0000000000000003",
+      "tableId": 0,
+      "tableName": "0",
+      "treatment": {
+        "instructions": [
+          {
+            "type": "OUTPUT",
+            "port": "3"
+          }
+        ],
+        "deferred": []
+      },
+      "selector": {
+        "criteria": [
+          {
+            "type": "IN_PORT",
+            "port": 2
+          },
+          {
+            "type": "ETH_TYPE",
+            "ethType": "0x800"
+          },
+          {
+            "type": "IPV4_DST",
+            "ip": "10.0.0.21/32"
+          }
+        ]
+      }
+    },
+    {
+      "groupId": 0,
+      "state": "ADDED",
+      "life": 4608,
+      "liveType": "UNKNOWN",
+      "lastSeen": 1785541001328,
+      "packets": 0,
+      "bytes": 0,
+      "id": "49821074485732864",
+      "appId": "org.prodeploy.background.upper",
+      "priority": 30001,
+      "timeout": 0,
+      "isPermanent": true,
+      "deviceId": "of:0000000000000004",
+      "tableId": 0,
+      "tableName": "0",
+      "treatment": {
+        "instructions": [
+          {
+            "type": "OUTPUT",
+            "port": "2"
+          }
+        ],
+        "deferred": []
+      },
+      "selector": {
+        "criteria": [
+          {
+            "type": "IN_PORT",
+            "port": 4
+          },
+          {
+            "type": "ETH_TYPE",
+            "ethType": "0x800"
+          },
+          {
+            "type": "IPV4_DST",
+            "ip": "10.0.0.11/32"
+          }
+        ]
+      }
+    },
+    {
+      "groupId": 0,
+      "state": "ADDED",
+      "life": 4610,
+      "liveType": "UNKNOWN",
+      "lastSeen": 1785541001327,
+      "packets": 2976,
+      "bytes": 413664,
+      "id": "281475616213265",
+      "appId": "org.onosproject.core",
+      "priority": 40000,
+      "timeout": 0,
+      "isPermanent": true,
+      "deviceId": "of:0000000000000004",
+      "tableId": 0,
+      "tableName": "0",
+      "treatment": {
+        "instructions": [
+          {
+            "type": "OUTPUT",
+            "port": "CONTROLLER"
+          }
+        ],
+        "clearDeferred": true,
+        "deferred": []
+      },
+      "selector": {
+        "criteria": [
+          {
+            "type": "ETH_TYPE",
+            "ethType": "0x88cc"
+          }
+        ]
+      }
+    },
+    {
+      "groupId": 0,
+      "state": "ADDED",
+      "life": 21,
+      "liveType": "UNKNOWN",
+      "lastSeen": 1785541001327,
+      "packets": 5274,
+      "bytes": 355722,
+      "id": "50384023681040149",
+      "appId": "org.prodeploy.sdn",
+      "priority": 45001,
+      "timeout": 0,
+      "isPermanent": true,
+      "deviceId": "of:0000000000000004",
+      "tableId": 0,
+      "tableName": "0",
+      "treatment": {
+        "instructions": [
+          {
+            "type": "OUTPUT",
+            "port": "2"
+          }
+        ],
+        "deferred": []
+      },
+      "selector": {
+        "criteria": [
+          {
+            "type": "IN_PORT",
+            "port": 1
+          },
+          {
+            "type": "ETH_TYPE",
+            "ethType": "0x800"
+          },
+          {
+            "type": "IPV4_DST",
+            "ip": "10.0.0.1/32"
+          }
+        ]
+      }
+    },
+    {
+      "groupId": 0,
+      "state": "ADDED",
+      "life": 4608,
+      "liveType": "UNKNOWN",
+      "lastSeen": 1785541001328,
+      "packets": 0,
+      "bytes": 0,
+      "id": "50102547277955108",
+      "appId": "org.prodeploy.background.lower",
+      "priority": 30001,
+      "timeout": 0,
+      "isPermanent": true,
+      "deviceId": "of:0000000000000004",
+      "tableId": 0,
+      "tableName": "0",
+      "treatment": {
+        "instructions": [
+          {
+            "type": "OUTPUT",
+            "port": "3"
+          }
+        ],
+        "deferred": []
+      },
+      "selector": {
+        "criteria": [
+          {
+            "type": "IN_PORT",
+            "port": 5
+          },
+          {
+            "type": "ETH_TYPE",
+            "ethType": "0x800"
+          },
+          {
+            "type": "IPV4_DST",
+            "ip": "10.0.0.21/32"
+          }
+        ]
+      }
+    },
+    {
+      "groupId": 0,
+      "state": "ADDED",
+      "life": 21,
+      "liveType": "UNKNOWN",
+      "lastSeen": 1785541001328,
+      "packets": 0,
+      "bytes": 0,
+      "id": "50384024284886324",
+      "appId": "org.prodeploy.sdn",
+      "priority": 45001,
+      "timeout": 0,
+      "isPermanent": true,
+      "deviceId": "of:0000000000000004",
+      "tableId": 0,
+      "tableName": "0",
+      "treatment": {
+        "instructions": [
+          {
+            "type": "OUTPUT",
+            "port": "2"
+          }
+        ],
+        "deferred": []
+      },
+      "selector": {
+        "criteria": [
+          {
+            "type": "IN_PORT",
+            "port": 1
+          },
+          {
+            "type": "ETH_TYPE",
+            "ethType": "0x806"
+          }
+        ]
+      }
+    },
+    {
+      "groupId": 0,
+      "state": "ADDED",
+      "life": 4608,
+      "liveType": "UNKNOWN",
+      "lastSeen": 1785541001328,
+      "packets": 0,
+      "bytes": 0,
+      "id": "50102548693999676",
+      "appId": "org.prodeploy.background.lower",
+      "priority": 30001,
+      "timeout": 0,
+      "isPermanent": true,
+      "deviceId": "of:0000000000000004",
+      "tableId": 0,
+      "tableName": "0",
+      "treatment": {
+        "instructions": [
+          {
+            "type": "OUTPUT",
+            "port": "5"
+          }
+        ],
+        "deferred": []
+      },
+      "selector": {
+        "criteria": [
+          {
+            "type": "IN_PORT",
+            "port": 3
+          },
+          {
+            "type": "ETH_TYPE",
+            "ethType": "0x806"
+          }
+        ]
+      }
+    },
+    {
+      "groupId": 0,
+      "state": "ADDED",
+      "life": 4608,
+      "liveType": "UNKNOWN",
+      "lastSeen": 1785541001328,
+      "packets": 0,
+      "bytes": 0,
+      "id": "49821074939352400",
+      "appId": "org.prodeploy.background.upper",
+      "priority": 30001,
+      "timeout": 0,
+      "isPermanent": true,
+      "deviceId": "of:0000000000000004",
+      "tableId": 0,
+      "tableName": "0",
+      "treatment": {
+        "instructions": [
+          {
+            "type": "OUTPUT",
+            "port": "2"
+          }
+        ],
+        "deferred": []
+      },
+      "selector": {
+        "criteria": [
+          {
+            "type": "IN_PORT",
+            "port": 4
+          },
+          {
+            "type": "ETH_TYPE",
+            "ethType": "0x806"
+          }
+        ]
+      }
+    },
+    {
+      "groupId": 0,
+      "state": "ADDED",
+      "life": 21,
+      "liveType": "UNKNOWN",
+      "lastSeen": 1785541001328,
+      "packets": 0,
+      "bytes": 0,
+      "id": "50384022235717978",
+      "appId": "org.prodeploy.sdn",
+      "priority": 45001,
+      "timeout": 0,
+      "isPermanent": true,
+      "deviceId": "of:0000000000000004",
+      "tableId": 0,
+      "tableName": "0",
+      "treatment": {
+        "instructions": [
+          {
+            "type": "OUTPUT",
+            "port": "1"
+          }
+        ],
+        "deferred": []
+      },
+      "selector": {
+        "criteria": [
+          {
+            "type": "IN_PORT",
+            "port": 2
+          },
+          {
+            "type": "ETH_TYPE",
+            "ethType": "0x806"
+          }
+        ]
+      }
+    },
+    {
+      "groupId": 0,
+      "state": "ADDED",
+      "life": 4607,
+      "liveType": "UNKNOWN",
+      "lastSeen": 1785541001328,
+      "packets": 0,
+      "bytes": 0,
+      "id": "50102549707958493",
+      "appId": "org.prodeploy.background.lower",
+      "priority": 30001,
+      "timeout": 0,
+      "isPermanent": true,
+      "deviceId": "of:0000000000000004",
+      "tableId": 0,
+      "tableName": "0",
+      "treatment": {
+        "instructions": [
+          {
+            "type": "OUTPUT",
+            "port": "3"
+          }
+        ],
+        "deferred": []
+      },
+      "selector": {
+        "criteria": [
+          {
+            "type": "IN_PORT",
+            "port": 5
+          },
+          {
+            "type": "ETH_TYPE",
+            "ethType": "0x806"
+          }
+        ]
+      }
+    },
+    {
+      "groupId": 0,
+      "state": "ADDED",
+      "life": 4608,
+      "liveType": "UNKNOWN",
+      "lastSeen": 1785541001328,
+      "packets": 0,
+      "bytes": 0,
+      "id": "49821074821466078",
+      "appId": "org.prodeploy.background.upper",
+      "priority": 30001,
+      "timeout": 0,
+      "isPermanent": true,
+      "deviceId": "of:0000000000000004",
+      "tableId": 0,
+      "tableName": "0",
+      "treatment": {
+        "instructions": [
+          {
+            "type": "OUTPUT",
+            "port": "4"
+          }
+        ],
+        "deferred": []
+      },
+      "selector": {
+        "criteria": [
+          {
+            "type": "IN_PORT",
+            "port": 2
+          },
+          {
+            "type": "ETH_TYPE",
+            "ethType": "0x806"
+          }
+        ]
+      }
+    },
+    {
+      "groupId": 0,
+      "state": "ADDED",
+      "life": 4610,
+      "liveType": "UNKNOWN",
+      "lastSeen": 1785541001328,
+      "packets": 0,
+      "bytes": 0,
+      "id": "281475265228006",
+      "appId": "org.onosproject.core",
+      "priority": 40000,
+      "timeout": 0,
+      "isPermanent": true,
+      "deviceId": "of:0000000000000004",
+      "tableId": 0,
+      "tableName": "0",
+      "treatment": {
+        "instructions": [
+          {
+            "type": "OUTPUT",
+            "port": "CONTROLLER"
+          }
+        ],
+        "clearDeferred": true,
+        "deferred": []
+      },
+      "selector": {
+        "criteria": [
+          {
+            "type": "ETH_TYPE",
+            "ethType": "0x806"
+          }
+        ]
+      }
+    },
+    {
+      "groupId": 0,
+      "state": "ADDED",
+      "life": 4608,
+      "liveType": "UNKNOWN",
+      "lastSeen": 1785541001327,
+      "packets": 0,
+      "bytes": 0,
+      "id": "50102545978949111",
+      "appId": "org.prodeploy.background.lower",
+      "priority": 30001,
+      "timeout": 0,
+      "isPermanent": true,
+      "deviceId": "of:0000000000000004",
+      "tableId": 0,
+      "tableName": "0",
+      "treatment": {
+        "instructions": [
+          {
+            "type": "OUTPUT",
+            "port": "5"
+          }
+        ],
+        "deferred": []
+      },
+      "selector": {
+        "criteria": [
+          {
+            "type": "IN_PORT",
+            "port": 3
+          },
+          {
+            "type": "ETH_TYPE",
+            "ethType": "0x800"
+          },
+          {
+            "type": "IPV4_DST",
+            "ip": "10.0.0.22/32"
+          }
+        ]
+      }
+    },
+    {
+      "groupId": 0,
+      "state": "ADDED",
+      "life": 21,
+      "liveType": "UNKNOWN",
+      "lastSeen": 1785541001326,
+      "packets": 5664,
+      "bytes": 15561713,
+      "id": "50384023630386937",
+      "appId": "org.prodeploy.sdn",
+      "priority": 45001,
+      "timeout": 0,
+      "isPermanent": true,
+      "deviceId": "of:0000000000000004",
+      "tableId": 0,
+      "tableName": "0",
+      "treatment": {
+        "instructions": [
+          {
+            "type": "OUTPUT",
+            "port": "1"
+          }
+        ],
+        "deferred": []
+      },
+      "selector": {
+        "criteria": [
+          {
+            "type": "IN_PORT",
+            "port": 2
+          },
+          {
+            "type": "ETH_TYPE",
+            "ethType": "0x800"
+          },
+          {
+            "type": "IPV4_DST",
+            "ip": "10.0.0.2/32"
+          }
+        ]
+      }
+    },
+    {
+      "groupId": 0,
+      "state": "ADDED",
+      "life": 4608,
+      "liveType": "UNKNOWN",
+      "lastSeen": 1785541001328,
+      "packets": 0,
+      "bytes": 0,
+      "id": "49821071924099963",
+      "appId": "org.prodeploy.background.upper",
+      "priority": 30001,
+      "timeout": 0,
+      "isPermanent": true,
+      "deviceId": "of:0000000000000004",
+      "tableId": 0,
+      "tableName": "0",
+      "treatment": {
+        "instructions": [
+          {
+            "type": "OUTPUT",
+            "port": "4"
+          }
+        ],
+        "deferred": []
+      },
+      "selector": {
+        "criteria": [
+          {
+            "type": "IN_PORT",
+            "port": 2
+          },
+          {
+            "type": "ETH_TYPE",
+            "ethType": "0x800"
+          },
+          {
+            "type": "IPV4_DST",
+            "ip": "10.0.0.12/32"
+          }
+        ]
+      }
+    },
+    {
+      "groupId": 0,
+      "state": "ADDED",
+      "life": 4610,
+      "liveType": "UNKNOWN",
+      "lastSeen": 1785541001327,
+      "packets": 2976,
+      "bytes": 413664,
+      "id": "281476729151998",
+      "appId": "org.onosproject.core",
+      "priority": 40000,
+      "timeout": 0,
+      "isPermanent": true,
+      "deviceId": "of:0000000000000004",
+      "tableId": 0,
+      "tableName": "0",
+      "treatment": {
+        "instructions": [
+          {
+            "type": "OUTPUT",
+            "port": "CONTROLLER"
+          }
+        ],
+        "clearDeferred": true,
+        "deferred": []
+      },
+      "selector": {
+        "criteria": [
+          {
+            "type": "ETH_TYPE",
+            "ethType": "0x8942"
+          }
+        ]
+      }
+    },
+    {
+      "groupId": 0,
+      "state": "ADDED",
+      "life": 4610,
+      "liveType": "UNKNOWN",
+      "lastSeen": 1785541001323,
+      "packets": 0,
+      "bytes": 0,
+      "id": "281478909873038",
+      "appId": "org.onosproject.core",
+      "priority": 40000,
+      "timeout": 0,
+      "isPermanent": true,
+      "deviceId": "of:0000000000000001",
+      "tableId": 0,
+      "tableName": "0",
+      "treatment": {
+        "instructions": [
+          {
+            "type": "OUTPUT",
+            "port": "CONTROLLER"
+          }
+        ],
+        "clearDeferred": true,
+        "deferred": []
+      },
+      "selector": {
+        "criteria": [
+          {
+            "type": "ETH_TYPE",
+            "ethType": "0x806"
+          }
+        ]
+      }
+    },
+    {
+      "groupId": 0,
+      "state": "ADDED",
+      "life": 21,
+      "liveType": "UNKNOWN",
+      "lastSeen": 1785541001323,
+      "packets": 0,
+      "bytes": 0,
+      "id": "50384021060578602",
+      "appId": "org.prodeploy.sdn",
+      "priority": 45001,
+      "timeout": 0,
+      "isPermanent": true,
+      "deviceId": "of:0000000000000001",
+      "tableId": 0,
+      "tableName": "0",
+      "treatment": {
+        "instructions": [
+          {
+            "type": "OUTPUT",
+            "port": "2"
+          }
+        ],
+        "deferred": []
+      },
+      "selector": {
+        "criteria": [
+          {
+            "type": "IN_PORT",
+            "port": 1
+          },
+          {
+            "type": "ETH_TYPE",
+            "ethType": "0x806"
+          }
+        ]
+      }
+    },
+    {
+      "groupId": 0,
+      "state": "ADDED",
+      "life": 21,
+      "liveType": "UNKNOWN",
+      "lastSeen": 1785541001319,
+      "packets": 5680,
+      "bytes": 15600417,
+      "id": "50384021550643912",
+      "appId": "org.prodeploy.sdn",
+      "priority": 45001,
+      "timeout": 0,
+      "isPermanent": true,
+      "deviceId": "of:0000000000000001",
+      "tableId": 0,
+      "tableName": "0",
+      "treatment": {
+        "instructions": [
+          {
+            "type": "OUTPUT",
+            "port": "2"
+          }
+        ],
+        "deferred": []
+      },
+      "selector": {
+        "criteria": [
+          {
+            "type": "IN_PORT",
+            "port": 1
+          },
+          {
+            "type": "ETH_TYPE",
+            "ethType": "0x800"
+          },
+          {
+            "type": "IPV4_DST",
+            "ip": "10.0.0.2/32"
+          }
+        ]
+      }
+    },
+    {
+      "groupId": 0,
+      "state": "ADDED",
+      "life": 21,
+      "liveType": "UNKNOWN",
+      "lastSeen": 1785541001323,
+      "packets": 5274,
+      "bytes": 355722,
+      "id": "50384024295178452",
+      "appId": "org.prodeploy.sdn",
+      "priority": 45001,
+      "timeout": 0,
+      "isPermanent": true,
+      "deviceId": "of:0000000000000001",
+      "tableId": 0,
+      "tableName": "0",
+      "treatment": {
+        "instructions": [
+          {
+            "type": "OUTPUT",
+            "port": "1"
+          }
+        ],
+        "deferred": []
+      },
+      "selector": {
+        "criteria": [
+          {
+            "type": "IN_PORT",
+            "port": 2
+          },
+          {
+            "type": "ETH_TYPE",
+            "ethType": "0x800"
+          },
+          {
+            "type": "IPV4_DST",
+            "ip": "10.0.0.1/32"
+          }
+        ]
+      }
+    },
+    {
+      "groupId": 0,
+      "state": "ADDED",
+      "life": 4610,
+      "liveType": "UNKNOWN",
+      "lastSeen": 1785541001324,
+      "packets": 2974,
+      "bytes": 413386,
+      "id": "281477466379610",
+      "appId": "org.onosproject.core",
+      "priority": 40000,
+      "timeout": 0,
+      "isPermanent": true,
+      "deviceId": "of:0000000000000001",
+      "tableId": 0,
+      "tableName": "0",
+      "treatment": {
+        "instructions": [
+          {
+            "type": "OUTPUT",
+            "port": "CONTROLLER"
+          }
+        ],
+        "clearDeferred": true,
+        "deferred": []
+      },
+      "selector": {
+        "criteria": [
+          {
+            "type": "ETH_TYPE",
+            "ethType": "0x88cc"
+          }
+        ]
+      }
+    },
+    {
+      "groupId": 0,
+      "state": "ADDED",
+      "life": 21,
+      "liveType": "UNKNOWN",
+      "lastSeen": 1785541001323,
+      "packets": 0,
+      "bytes": 0,
+      "id": "50384023723770459",
+      "appId": "org.prodeploy.sdn",
+      "priority": 45001,
+      "timeout": 0,
+      "isPermanent": true,
+      "deviceId": "of:0000000000000001",
+      "tableId": 0,
+      "tableName": "0",
+      "treatment": {
+        "instructions": [
+          {
+            "type": "OUTPUT",
+            "port": "1"
+          }
+        ],
+        "deferred": []
+      },
+      "selector": {
+        "criteria": [
+          {
+            "type": "IN_PORT",
+            "port": 2
+          },
+          {
+            "type": "ETH_TYPE",
+            "ethType": "0x806"
+          }
+        ]
+      }
+    },
+    {
+      "groupId": 0,
+      "state": "ADDED",
+      "life": 4610,
+      "liveType": "UNKNOWN",
+      "lastSeen": 1785541001323,
+      "packets": 2974,
+      "bytes": 413386,
+      "id": "281477029321583",
+      "appId": "org.onosproject.core",
+      "priority": 40000,
+      "timeout": 0,
+      "isPermanent": true,
+      "deviceId": "of:0000000000000001",
+      "tableId": 0,
+      "tableName": "0",
+      "treatment": {
+        "instructions": [
+          {
+            "type": "OUTPUT",
+            "port": "CONTROLLER"
+          }
+        ],
+        "clearDeferred": true,
+        "deferred": []
+      },
+      "selector": {
+        "criteria": [
+          {
+            "type": "ETH_TYPE",
+            "ethType": "0x8942"
+          }
+        ]
+      }
+    },
+    {
+      "groupId": 0,
+      "state": "ADDED",
+      "life": 4608,
+      "liveType": "UNKNOWN",
+      "lastSeen": 1785541001331,
+      "packets": 0,
+      "bytes": 0,
+      "id": "49821073407829248",
+      "appId": "org.prodeploy.background.upper",
+      "priority": 30001,
+      "timeout": 0,
+      "isPermanent": true,
+      "deviceId": "of:0000000000000002",
+      "tableId": 0,
+      "tableName": "0",
+      "treatment": {
+        "instructions": [
+          {
+            "type": "OUTPUT",
+            "port": "3"
+          }
+        ],
+        "deferred": []
+      },
+      "selector": {
+        "criteria": [
+          {
+            "type": "IN_PORT",
+            "port": 2
+          },
+          {
+            "type": "ETH_TYPE",
+            "ethType": "0x800"
+          },
+          {
+            "type": "IPV4_DST",
+            "ip": "10.0.0.11/32"
+          }
+        ]
+      }
+    },
+    {
+      "groupId": 0,
+      "state": "ADDED",
+      "life": 4608,
+      "liveType": "UNKNOWN",
+      "lastSeen": 1785541001328,
+      "packets": 0,
+      "bytes": 0,
+      "id": "49821072142064131",
+      "appId": "org.prodeploy.background.upper",
+      "priority": 30001,
+      "timeout": 0,
+      "isPermanent": true,
+      "deviceId": "of:0000000000000002",
+      "tableId": 0,
+      "tableName": "0",
+      "treatment": {
+        "instructions": [
+          {
+            "type": "OUTPUT",
+            "port": "2"
+          }
+        ],
+        "deferred": []
+      },
+      "selector": {
+        "criteria": [
+          {
+            "type": "IN_PORT",
+            "port": 3
+          },
+          {
+            "type": "ETH_TYPE",
+            "ethType": "0x800"
+          },
+          {
+            "type": "IPV4_DST",
+            "ip": "10.0.0.12/32"
+          }
+        ]
+      }
+    },
+    {
+      "groupId": 0,
+      "state": "ADDED",
+      "life": 4610,
+      "liveType": "UNKNOWN",
+      "lastSeen": 1785541001328,
+      "packets": 2514,
+      "bytes": 105588,
+      "id": "281478316350853",
+      "appId": "org.onosproject.core",
+      "priority": 40000,
+      "timeout": 0,
+      "isPermanent": true,
+      "deviceId": "of:0000000000000002",
+      "tableId": 0,
+      "tableName": "0",
+      "treatment": {
+        "instructions": [
+          {
+            "type": "OUTPUT",
+            "port": "CONTROLLER"
+          }
+        ],
+        "clearDeferred": true,
+        "deferred": []
+      },
+      "selector": {
+        "criteria": [
+          {
+            "type": "ETH_TYPE",
+            "ethType": "0x806"
+          }
+        ]
+      }
+    },
+    {
+      "groupId": 0,
+      "state": "ADDED",
+      "life": 4610,
+      "liveType": "UNKNOWN",
+      "lastSeen": 1785541001332,
+      "packets": 2965,
+      "bytes": 412135,
+      "id": "281478673389323",
+      "appId": "org.onosproject.core",
+      "priority": 40000,
+      "timeout": 0,
+      "isPermanent": true,
+      "deviceId": "of:0000000000000002",
+      "tableId": 0,
+      "tableName": "0",
+      "treatment": {
+        "instructions": [
+          {
+            "type": "OUTPUT",
+            "port": "CONTROLLER"
+          }
+        ],
+        "clearDeferred": true,
+        "deferred": []
+      },
+      "selector": {
+        "criteria": [
+          {
+            "type": "ETH_TYPE",
+            "ethType": "0x8942"
+          }
+        ]
+      }
+    },
+    {
+      "groupId": 0,
+      "state": "ADDED",
+      "life": 4608,
+      "liveType": "UNKNOWN",
+      "lastSeen": 1785541001328,
+      "packets": 0,
+      "bytes": 0,
+      "id": "49821074446351519",
+      "appId": "org.prodeploy.background.upper",
+      "priority": 30001,
+      "timeout": 0,
+      "isPermanent": true,
+      "deviceId": "of:0000000000000002",
+      "tableId": 0,
+      "tableName": "0",
+      "treatment": {
+        "instructions": [
+          {
+            "type": "OUTPUT",
+            "port": "2"
+          }
+        ],
+        "deferred": []
+      },
+      "selector": {
+        "criteria": [
+          {
+            "type": "IN_PORT",
+            "port": 3
+          },
+          {
+            "type": "ETH_TYPE",
+            "ethType": "0x806"
+          }
+        ]
+      }
+    },
+    {
+      "groupId": 0,
+      "state": "ADDED",
+      "life": 21,
+      "liveType": "UNKNOWN",
+      "lastSeen": 1785541001328,
+      "packets": 5274,
+      "bytes": 355722,
+      "id": "50384024703751842",
+      "appId": "org.prodeploy.sdn",
+      "priority": 45001,
+      "timeout": 0,
+      "isPermanent": true,
+      "deviceId": "of:0000000000000002",
+      "tableId": 0,
+      "tableName": "0",
+      "treatment": {
+        "instructions": [
+          {
+            "type": "OUTPUT",
+            "port": "1"
+          }
+        ],
+        "deferred": []
+      },
+      "selector": {
+        "criteria": [
+          {
+            "type": "IN_PORT",
+            "port": 2
+          },
+          {
+            "type": "ETH_TYPE",
+            "ethType": "0x800"
+          },
+          {
+            "type": "IPV4_DST",
+            "ip": "10.0.0.1/32"
+          }
+        ]
+      }
+    },
+    {
+      "groupId": 0,
+      "state": "ADDED",
+      "life": 21,
+      "liveType": "UNKNOWN",
+      "lastSeen": 1785541001328,
+      "packets": 0,
+      "bytes": 0,
+      "id": "50384024341033520",
+      "appId": "org.prodeploy.sdn",
+      "priority": 45001,
+      "timeout": 0,
+      "isPermanent": true,
+      "deviceId": "of:0000000000000002",
+      "tableId": 0,
+      "tableName": "0",
+      "treatment": {
+        "instructions": [
+          {
+            "type": "OUTPUT",
+            "port": "1"
+          }
+        ],
+        "deferred": []
+      },
+      "selector": {
+        "criteria": [
+          {
+            "type": "IN_PORT",
+            "port": 2
+          },
+          {
+            "type": "ETH_TYPE",
+            "ethType": "0x806"
+          }
+        ]
+      }
+    },
+    {
+      "groupId": 0,
+      "state": "ADDED",
+      "life": 4608,
+      "liveType": "UNKNOWN",
+      "lastSeen": 1785541001328,
+      "packets": 0,
+      "bytes": 0,
+      "id": "49821073348445395",
+      "appId": "org.prodeploy.background.upper",
+      "priority": 30001,
+      "timeout": 0,
+      "isPermanent": true,
+      "deviceId": "of:0000000000000002",
+      "tableId": 0,
+      "tableName": "0",
+      "treatment": {
+        "instructions": [
+          {
+            "type": "OUTPUT",
+            "port": "3"
+          }
+        ],
+        "deferred": []
+      },
+      "selector": {
+        "criteria": [
+          {
+            "type": "IN_PORT",
+            "port": 2
+          },
+          {
+            "type": "ETH_TYPE",
+            "ethType": "0x806"
+          }
+        ]
+      }
+    },
+    {
+      "groupId": 0,
+      "state": "ADDED",
+      "life": 4610,
+      "liveType": "UNKNOWN",
+      "lastSeen": 1785541001332,
+      "packets": 2975,
+      "bytes": 413525,
+      "id": "281475022575828",
+      "appId": "org.onosproject.core",
+      "priority": 40000,
+      "timeout": 0,
+      "isPermanent": true,
+      "deviceId": "of:0000000000000002",
+      "tableId": 0,
+      "tableName": "0",
+      "treatment": {
+        "instructions": [
+          {
+            "type": "OUTPUT",
+            "port": "CONTROLLER"
+          }
+        ],
+        "clearDeferred": true,
+        "deferred": []
+      },
+      "selector": {
+        "criteria": [
+          {
+            "type": "ETH_TYPE",
+            "ethType": "0x88cc"
+          }
+        ]
+      }
+    },
+    {
+      "groupId": 0,
+      "state": "ADDED",
+      "life": 22,
+      "liveType": "UNKNOWN",
+      "lastSeen": 1785541001328,
+      "packets": 5664,
+      "bytes": 15561713,
+      "id": "50384023135474413",
+      "appId": "org.prodeploy.sdn",
+      "priority": 45001,
+      "timeout": 0,
+      "isPermanent": true,
+      "deviceId": "of:0000000000000002",
+      "tableId": 0,
+      "tableName": "0",
+      "treatment": {
+        "instructions": [
+          {
+            "type": "OUTPUT",
+            "port": "2"
+          }
+        ],
+        "deferred": []
+      },
+      "selector": {
+        "criteria": [
+          {
+            "type": "IN_PORT",
+            "port": 1
+          },
+          {
+            "type": "ETH_TYPE",
+            "ethType": "0x800"
+          },
+          {
+            "type": "IPV4_DST",
+            "ip": "10.0.0.2/32"
+          }
+        ]
+      }
+    },
+    {
+      "groupId": 0,
+      "state": "ADDED",
+      "life": 21,
+      "liveType": "UNKNOWN",
+      "lastSeen": 1785541001328,
+      "packets": 0,
+      "bytes": 0,
+      "id": "50384024594508787",
+      "appId": "org.prodeploy.sdn",
+      "priority": 45001,
+      "timeout": 0,
+      "isPermanent": true,
+      "deviceId": "of:0000000000000002",
+      "tableId": 0,
+      "tableName": "0",
+      "treatment": {
+        "instructions": [
+          {
+            "type": "OUTPUT",
+            "port": "2"
+          }
+        ],
+        "deferred": []
+      },
+      "selector": {
+        "criteria": [
+          {
+            "type": "IN_PORT",
+            "port": 1
+          },
+          {
+            "type": "ETH_TYPE",
+            "ethType": "0x806"
+          }
+        ]
+      }
+    }
+  ]
+}

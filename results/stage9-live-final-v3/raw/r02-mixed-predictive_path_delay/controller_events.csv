@@ -1,0 +1,13 @@
+sample_index,event,latency_ms,path_id,delay_seconds,parallelism
+0,online_update,0.17722499978845008,,,
+1,online_update,0.09285000032832613,,,
+2,online_update,0.1409629999216122,,,
+3,online_update,0.07533799998782342,,,
+4,online_update,0.11463700002423138,,,
+5,online_update,0.08962500032794196,,,
+6,deployment_plan,2.6285249996362836,upper,0,3
+6,online_update,0.029212999834271614,,,
+7,online_update,0.021563000245805597,,,
+8,online_update,1.0922619999291783,,,
+9,online_update,0.5737129999943136,,,
+10,online_update,4.699049999999261,,,

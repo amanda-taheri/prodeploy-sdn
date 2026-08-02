@@ -29,6 +29,8 @@ class PredictiveController:
         max_defer_seconds: int = 15,
         switch_cost: float = 0.04,
         defer_cost_per_second: float = 0.003,
+        rollout_reduction_cost: float = 0.025,
+        deadline_penalty_weight: float = 1.0,
     ) -> None:
         if model.output_size != len(horizon_steps):
             raise ValueError("Model output size must match horizon_steps")
@@ -41,6 +43,8 @@ class PredictiveController:
         self.max_defer_seconds = max_defer_seconds
         self.switch_cost = switch_cost
         self.defer_cost_per_second = defer_cost_per_second
+        self.rollout_reduction_cost = rollout_reduction_cost
+        self.deadline_penalty_weight = deadline_penalty_weight
         self.history = defaultdict(lambda: deque(maxlen=history_size))
 
     def update_history(self, snapshots: Iterable[PathSnapshot]) -> None:
@@ -82,41 +86,92 @@ class PredictiveController:
         snapshots: Iterable[PathSnapshot],
         intent: DeploymentIntent,
         current_path: str | None,
+        allow_delay: bool = True,
+        allow_parallelism_reduction: bool = True,
     ) -> DeploymentPlan:
         candidates = list(snapshots)
         if not candidates:
             raise ValueError("No path snapshots were provided")
         self.update_history(candidates)
 
-        parallelism_options = sorted({1, max(1, min(intent.parallelism, intent.replicas))})
-        delay_options = sorted(
-            {
-                0,
-                *(
-                    int(step * self.sample_interval_seconds)
-                    for step in self.horizon_steps
-                    if step * self.sample_interval_seconds <= self.max_defer_seconds
-                ),
-            }
+        requested_parallelism = max(1, min(intent.parallelism, intent.replicas))
+        parallelism_options = (
+            sorted({1, requested_parallelism})
+            if allow_parallelism_reduction
+            else [requested_parallelism]
         )
+        delay_options = [0]
+        if allow_delay:
+            delay_options = sorted(
+                {
+                    0,
+                    *(
+                        int(step * self.sample_interval_seconds)
+                        for step in self.horizon_steps
+                        if step * self.sample_interval_seconds <= self.max_defer_seconds
+                    ),
+                }
+            )
 
         scored: list[tuple[float, DeploymentPlan]] = []
         # Search a small action space so the gate remains fast and explainable.
         for snapshot in candidates:
+            nominal_transfer_seconds = self._estimated_transfer_seconds(
+                snapshot,
+                intent,
+                requested_parallelism,
+            )
+            deadline_slack = max(0.0, intent.deadline_seconds - nominal_transfer_seconds)
             for parallelism in parallelism_options:
                 candidate_intent = replace(intent, parallelism=parallelism)
                 path_forecast = self.forecast(snapshot, candidate_intent)
+                idle_forecast = self.forecast(
+                    snapshot,
+                    DeploymentIntent.idle(timestamp=snapshot.timestamp),
+                )
+                deployment_increment = max(
+                    0.0,
+                    path_forecast.utilization[0] - idle_forecast.utilization[0],
+                )
                 for delay in delay_options:
                     index = self._forecast_index(delay)
-                    predicted = path_forecast.utilization[index]
-                    uncertainty = path_forecast.uncertainty[index]
+                    if delay == 0:
+                        predicted = path_forecast.utilization[index]
+                        uncertainty = path_forecast.uncertainty[index]
+                    else:
+                        # Move the learned deployment increment to the future background state.
+                        predicted = min(
+                            2.0,
+                            idle_forecast.utilization[index] + deployment_increment,
+                        )
+                        uncertainty = max(
+                            path_forecast.uncertainty[0],
+                            idle_forecast.uncertainty[index],
+                        )
                     # The safety margin makes uncertain under-predictions more expensive.
                     guarded = predicted + self.uncertainty_multiplier * uncertainty
                     overflow = max(0.0, guarded - self.safe_utilization)
                     switch_penalty = self.switch_cost if current_path and snapshot.path_id != current_path else 0.0
                     defer_penalty = delay * self.defer_cost_per_second
-                    rollout_penalty = 0.025 * (intent.parallelism - parallelism) / max(1, intent.parallelism)
-                    cost = guarded + 4.0 * overflow**2 + switch_penalty + defer_penalty + rollout_penalty
+                    rollout_penalty = self.rollout_reduction_cost * (
+                        requested_parallelism - parallelism
+                    ) / requested_parallelism
+                    parallelism_delay = nominal_transfer_seconds * (
+                        requested_parallelism / parallelism - 1.0
+                    )
+                    action_delay = delay + parallelism_delay
+                    deadline_penalty = self.deadline_penalty_weight * max(
+                        0.0,
+                        action_delay - deadline_slack,
+                    ) / max(1.0, intent.deadline_seconds)
+                    cost = (
+                        guarded
+                        + 4.0 * overflow**2
+                        + switch_penalty
+                        + defer_penalty
+                        + rollout_penalty
+                        + deadline_penalty
+                    )
 
                     reason = self._reason(path_forecast.model_ready, guarded, delay, parallelism, intent)
                     scored.append(
@@ -136,6 +191,17 @@ class PredictiveController:
                     )
 
         return min(scored, key=lambda item: item[0])[1]
+
+    @staticmethod
+    def _estimated_transfer_seconds(
+        snapshot: PathSnapshot,
+        intent: DeploymentIntent,
+        parallelism: int,
+    ) -> float:
+        # The estimate uses a conservative sender share without testbed-specific constants.
+        transfer_bits = intent.artifact_bytes * intent.replicas * 8
+        sender_rate = max(1.0, snapshot.capacity_bps * 0.15 * parallelism)
+        return transfer_bits / sender_rate
 
     def _forecast_index(self, delay_seconds: int) -> int:
         desired_step = max(1, int(round(delay_seconds / self.sample_interval_seconds)))

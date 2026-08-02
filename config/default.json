@@ -27,7 +27,9 @@
     "uncertainty_multiplier": 1.5,
     "max_defer_seconds": 15,
     "switch_cost": 0.04,
-    "defer_cost_per_second": 0.003
+    "defer_cost_per_second": 0.003,
+    "rollout_reduction_cost": 0.025,
+    "deadline_penalty_weight": 1.0
   },
   "paths": [
     {
@@ -64,4 +66,3 @@
     }
   ]
 }
-
